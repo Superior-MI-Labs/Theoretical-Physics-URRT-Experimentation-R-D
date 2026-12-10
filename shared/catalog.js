@@ -45,6 +45,24 @@ const registry = {
       "description": "3D distributed neutral initial conditions, linear and nonlinear comparison.",
       "kind": "numerical-control",
       "revision": 1
+    },
+    {
+      "id": "006",
+      "name": "006 · Topology",
+      "title": "Phase winding and organization",
+      "path": "experiments/006-topology.html",
+      "description": "Dissipative XY field: phase defects, annihilation and organization.",
+      "kind": "numerical-control",
+      "revision": 1
+    },
+    {
+      "id": "007",
+      "name": "007 · Relations",
+      "title": "Relational organization",
+      "path": "experiments/007-relations.html",
+      "description": "Adaptive phase relationships, fixed control, graph reach and memory.",
+      "kind": "numerical-control",
+      "revision": 1
     }
   ]
 };

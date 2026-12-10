@@ -11,6 +11,9 @@ URRT / Primordial is speculative theoretical physics R&D. A unified self-interac
 
 - 005: 3D real invariant sector of experiment 002, smooth seeded Fourier modes and zero velocities; identical initial configurations for linear and nonlinear controls, not equal energy. Periodic domain; zero phase charge by construction. Participation measures concentration, not persistent identity. Tests vary grid, seed and amplitude; raw data in results/experiment-005.json.
 
+- 006: 2D periodic XY gradient-flow relaxation from seeded independent phases; compare no interaction. Compact phases imply integer plaquette windings; random seeds already contain defects. Energy decreases rather than being conserved. Net winding vanishes on torus absent branch-cut ambiguity. No physical particle or quantum interpretation.
+- 007: coordinate-free complete weighted oscillator network, seeded phases and frequencies, explicit phase-alignment adaptation versus fixed links. Thresholded graph reach is a diagnostic, not a derivation of dimensions. Adaptive weight history is a toy memory mechanism, not consciousness. No target geometry or clusters are encoded; agreement preference is explicit.
+
 ## Engineering
 Static HTML, no build step or network dependencies. The shared catalog maintains the experiment registry; each experiment has a stable independent URL. See EMBEDDING.md. Shared numerical code is separate from visualization for new labs. Archived labs run as standalone documents in an iframe. Do not silently change a previous experiment; record revisions, equations, units, assumptions and numerical settings. Measurements, rendering and physics must remain distinct. For new experiments publish controls, data and failure conditions. Do not classify configurations as particles without independent physical observables.
 
@@ -18,7 +21,7 @@ Static HTML, no build step or network dependencies. The shared catalog maintains
 1. Experiment 005 establishes 3D distributed neutral baseline. Next compare isolated rotating configurations, larger domains, finer resolutions and longer times; do not infer infinite-domain stability from a periodic cube.
 2. Add neutral, globally balanced perturbations and test formation without pre-seeded particle-like states.
 3. Test coherence independently of energy and phase charge; compare with conventional stress-energy coupling, not a fitted gravity rule.
-4. Investigate quantization and interactions; compare to real quantum and particle observations. Classical field dynamics does not reproduce Bell entanglement.
+4. Experiments 006/007 establish topology and adaptive-relation controls. Next test conservative topological dynamics, defect persistence, alternate adaptive laws and larger-network scaling; investigate quantization and interactions; compare to real quantum and particle observations. Classical field dynamics does not reproduce Bell entanglement.
 5. Atomic spectra, nuclear binding, mass ratios, and periodic trends are validation targets. No hardcoded particle or atom classes.
 
 ## Publish

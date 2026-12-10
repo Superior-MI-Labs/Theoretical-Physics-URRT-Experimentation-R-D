@@ -1,0 +1,558 @@
+{
+  "model": "adaptive oscillator network",
+  "dt": 0.05,
+  "records": [
+    {
+      "n": 32,
+      "seed": 7,
+      "adapt": 0,
+      "k": 2,
+      "initial": {
+        "t": 0,
+        "order": 0.04150965472621732,
+        "meanWeight": 0.5,
+        "weightedAlignment": -0.030479430776268617,
+        "unweightedAlignment": -0.030479430776268617,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 32,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      },
+      "final": {
+        "t": 39.999999999999865,
+        "order": 0.41573792706959706,
+        "meanWeight": 0.5,
+        "weightedAlignment": 0.14615537961716196,
+        "unweightedAlignment": 0.14615537961716196,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 32,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      }
+    },
+    {
+      "n": 32,
+      "seed": 7,
+      "adapt": 0.4,
+      "k": 2,
+      "initial": {
+        "t": 0,
+        "order": 0.04150965472621732,
+        "meanWeight": 0.5,
+        "weightedAlignment": -0.030479430776268617,
+        "unweightedAlignment": -0.030479430776268617,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 32,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      },
+      "final": {
+        "t": 39.999999999999865,
+        "order": 0.9452995137269022,
+        "meanWeight": 0.9444568022137151,
+        "weightedAlignment": 0.8995600671589863,
+        "unweightedAlignment": 0.8901586277701349,
+        "excessAlignment": 0.009401439388851407,
+        "edges": 483,
+        "components": 1,
+        "largest": 32,
+        "balls": [
+          1,
+          31.1875,
+          32,
+          32,
+          32,
+          32
+        ],
+        "threshold": 0.75
+      }
+    },
+    {
+      "n": 32,
+      "seed": 29,
+      "adapt": 0,
+      "k": 2,
+      "initial": {
+        "t": 0,
+        "order": 0.055609232420585256,
+        "meanWeight": 0.5,
+        "weightedAlignment": -0.02906592337506407,
+        "unweightedAlignment": -0.02906592337506407,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 32,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      },
+      "final": {
+        "t": 39.999999999999865,
+        "order": 0.5284165975581182,
+        "meanWeight": 0.5,
+        "weightedAlignment": 0.2559732651095723,
+        "unweightedAlignment": 0.2559732651095723,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 32,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      }
+    },
+    {
+      "n": 32,
+      "seed": 29,
+      "adapt": 0.4,
+      "k": 2,
+      "initial": {
+        "t": 0,
+        "order": 0.055609232420585256,
+        "meanWeight": 0.5,
+        "weightedAlignment": -0.02906592337506407,
+        "unweightedAlignment": -0.02906592337506407,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 32,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      },
+      "final": {
+        "t": 39.999999999999865,
+        "order": 0.2909944059873073,
+        "meanWeight": 0.6158478777822113,
+        "weightedAlignment": 0.3615987877828292,
+        "unweightedAlignment": 0.05515121993899956,
+        "excessAlignment": 0.30644756784382965,
+        "edges": 163,
+        "components": 1,
+        "largest": 32,
+        "balls": [
+          1,
+          11.1875,
+          18.625,
+          26.75,
+          31.9375,
+          32
+        ],
+        "threshold": 0.75
+      }
+    },
+    {
+      "n": 32,
+      "seed": 103,
+      "adapt": 0,
+      "k": 2,
+      "initial": {
+        "t": 0,
+        "order": 0.19700231392594855,
+        "meanWeight": 0.5,
+        "weightedAlignment": 0.007803779811280498,
+        "unweightedAlignment": 0.007803779811280498,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 32,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      },
+      "final": {
+        "t": 39.999999999999865,
+        "order": 0.650998959490754,
+        "meanWeight": 0.5,
+        "weightedAlignment": 0.4052125370405618,
+        "unweightedAlignment": 0.4052125370405618,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 32,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      }
+    },
+    {
+      "n": 32,
+      "seed": 103,
+      "adapt": 0.4,
+      "k": 2,
+      "initial": {
+        "t": 0,
+        "order": 0.19700231392594855,
+        "meanWeight": 0.5,
+        "weightedAlignment": 0.007803779811280498,
+        "unweightedAlignment": 0.007803779811280498,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 32,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      },
+      "final": {
+        "t": 39.999999999999865,
+        "order": 0.856018396979472,
+        "meanWeight": 0.880271680291146,
+        "weightedAlignment": 0.8038801716677909,
+        "unweightedAlignment": 0.7241470926114119,
+        "excessAlignment": 0.07973307905637905,
+        "edges": 405,
+        "components": 1,
+        "largest": 32,
+        "balls": [
+          1,
+          26.3125,
+          31.75,
+          32,
+          32,
+          32
+        ],
+        "threshold": 0.75
+      }
+    },
+    {
+      "n": 64,
+      "seed": 7,
+      "adapt": 0,
+      "k": 2,
+      "initial": {
+        "t": 0,
+        "order": 0.04708615039333589,
+        "meanWeight": 0.5,
+        "weightedAlignment": -0.013620718162424017,
+        "unweightedAlignment": -0.013620718162424017,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 64,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      },
+      "final": {
+        "t": 39.999999999999865,
+        "order": 0.2506990866834491,
+        "meanWeight": 0.5,
+        "weightedAlignment": 0.04797463574746976,
+        "unweightedAlignment": 0.04797463574746976,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 64,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      }
+    },
+    {
+      "n": 64,
+      "seed": 7,
+      "adapt": 0.4,
+      "k": 2,
+      "initial": {
+        "t": 0,
+        "order": 0.04708615039333589,
+        "meanWeight": 0.5,
+        "weightedAlignment": -0.013620718162424017,
+        "unweightedAlignment": -0.013620718162424017,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 64,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      },
+      "final": {
+        "t": 39.999999999999865,
+        "order": 0.9326610176426973,
+        "meanWeight": 0.932456433279705,
+        "weightedAlignment": 0.8806904599258041,
+        "unweightedAlignment": 0.8677908051609496,
+        "excessAlignment": 0.01289965476485444,
+        "edges": 1935,
+        "components": 1,
+        "largest": 64,
+        "balls": [
+          1,
+          61.46875,
+          64,
+          64,
+          64,
+          64
+        ],
+        "threshold": 0.75
+      }
+    },
+    {
+      "n": 64,
+      "seed": 29,
+      "adapt": 0,
+      "k": 2,
+      "initial": {
+        "t": 0,
+        "order": 0.14962322083411927,
+        "meanWeight": 0.5,
+        "weightedAlignment": 0.00686944326377205,
+        "unweightedAlignment": 0.00686944326377205,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 64,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      },
+      "final": {
+        "t": 39.999999999999865,
+        "order": 0.31409167615748806,
+        "meanWeight": 0.5,
+        "weightedAlignment": 0.08434649501604605,
+        "unweightedAlignment": 0.08434649501604605,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 64,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      }
+    },
+    {
+      "n": 64,
+      "seed": 29,
+      "adapt": 0.4,
+      "k": 2,
+      "initial": {
+        "t": 0,
+        "order": 0.14962322083411927,
+        "meanWeight": 0.5,
+        "weightedAlignment": 0.00686944326377205,
+        "unweightedAlignment": 0.00686944326377205,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 64,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      },
+      "final": {
+        "t": 39.999999999999865,
+        "order": 0.9374332932257098,
+        "meanWeight": 0.9375172420845453,
+        "weightedAlignment": 0.8886651136440649,
+        "unweightedAlignment": 0.8768570709820946,
+        "excessAlignment": 0.01180804266197022,
+        "edges": 1934,
+        "components": 1,
+        "largest": 64,
+        "balls": [
+          1,
+          61.4375,
+          64,
+          64,
+          64,
+          64
+        ],
+        "threshold": 0.75
+      }
+    },
+    {
+      "n": 64,
+      "seed": 103,
+      "adapt": 0,
+      "k": 2,
+      "initial": {
+        "t": 0,
+        "order": 0.2323205896373626,
+        "meanWeight": 0.5,
+        "weightedAlignment": 0.038956552502300235,
+        "unweightedAlignment": 0.038956552502300235,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 64,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      },
+      "final": {
+        "t": 39.999999999999865,
+        "order": 0.3163146733917388,
+        "meanWeight": 0.5,
+        "weightedAlignment": 0.08577013089820697,
+        "unweightedAlignment": 0.08577013089820697,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 64,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      }
+    },
+    {
+      "n": 64,
+      "seed": 103,
+      "adapt": 0.4,
+      "k": 2,
+      "initial": {
+        "t": 0,
+        "order": 0.2323205896373626,
+        "meanWeight": 0.5,
+        "weightedAlignment": 0.038956552502300235,
+        "unweightedAlignment": 0.038956552502300235,
+        "excessAlignment": 0,
+        "edges": 0,
+        "components": 64,
+        "largest": 1,
+        "balls": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "threshold": 0.75
+      },
+      "final": {
+        "t": 39.999999999999865,
+        "order": 0.6435074179524901,
+        "meanWeight": 0.6245771964752908,
+        "weightedAlignment": 0.566951289545636,
+        "unweightedAlignment": 0.40480182548305366,
+        "excessAlignment": 0.16214946406258235,
+        "edges": 604,
+        "components": 1,
+        "largest": 64,
+        "balls": [
+          1,
+          19.875,
+          34.6875,
+          50.6875,
+          61.75,
+          63.84375
+        ],
+        "threshold": 0.75
+      }
+    }
+  ]
+}

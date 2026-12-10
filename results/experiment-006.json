@@ -1,0 +1,294 @@
+{
+  "model": "dissipative XY",
+  "dt": 0.1,
+  "records": [
+    {
+      "n": 24,
+      "seed": 7,
+      "k": 0,
+      "initial": {
+        "t": 0,
+        "energyPerBond": 1.0011193179506335,
+        "order": 0.022857508554927707,
+        "positive": 96,
+        "negative": 96,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "final": {
+        "t": 60.00000000000058,
+        "energyPerBond": 1.0011193179506335,
+        "order": 0.022857508554927713,
+        "positive": 96,
+        "negative": 96,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "maxRise": 0
+    },
+    {
+      "n": 24,
+      "seed": 7,
+      "k": 1,
+      "initial": {
+        "t": 0,
+        "energyPerBond": 1.0011193179506335,
+        "order": 0.022857508554927707,
+        "positive": 96,
+        "negative": 96,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "final": {
+        "t": 60.00000000000058,
+        "energyPerBond": 0.03543338196989729,
+        "order": 0.5047812109377818,
+        "positive": 2,
+        "negative": 2,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "maxRise": 0
+    },
+    {
+      "n": 24,
+      "seed": 29,
+      "k": 0,
+      "initial": {
+        "t": 0,
+        "energyPerBond": 0.9531336016941204,
+        "order": 0.06299713808419787,
+        "positive": 91,
+        "negative": 91,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "final": {
+        "t": 60.00000000000058,
+        "energyPerBond": 0.9531336016941204,
+        "order": 0.06299713808419787,
+        "positive": 91,
+        "negative": 91,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "maxRise": 0
+    },
+    {
+      "n": 24,
+      "seed": 29,
+      "k": 1,
+      "initial": {
+        "t": 0,
+        "energyPerBond": 0.9531336016941204,
+        "order": 0.06299713808419787,
+        "positive": 91,
+        "negative": 91,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "final": {
+        "t": 60.00000000000058,
+        "energyPerBond": 0.02298186895625567,
+        "order": 0.6218006772684584,
+        "positive": 1,
+        "negative": 1,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "maxRise": 0
+    },
+    {
+      "n": 24,
+      "seed": 103,
+      "k": 0,
+      "initial": {
+        "t": 0,
+        "energyPerBond": 0.9977061791284524,
+        "order": 0.06526923025207307,
+        "positive": 84,
+        "negative": 84,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "final": {
+        "t": 60.00000000000058,
+        "energyPerBond": 0.9977061791284524,
+        "order": 0.06526923025207307,
+        "positive": 84,
+        "negative": 84,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "maxRise": 0
+    },
+    {
+      "n": 24,
+      "seed": 103,
+      "k": 1,
+      "initial": {
+        "t": 0,
+        "energyPerBond": 0.9977061791284524,
+        "order": 0.06526923025207307,
+        "positive": 84,
+        "negative": 84,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "final": {
+        "t": 60.00000000000058,
+        "energyPerBond": 0.0011203079150270854,
+        "order": 0.979295340744977,
+        "positive": 0,
+        "negative": 0,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "maxRise": 0
+    },
+    {
+      "n": 48,
+      "seed": 7,
+      "k": 0,
+      "initial": {
+        "t": 0,
+        "energyPerBond": 1.0037955552161302,
+        "order": 0.021962824498284596,
+        "positive": 385,
+        "negative": 385,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "final": {
+        "t": 60.00000000000058,
+        "energyPerBond": 1.0037955552161302,
+        "order": 0.021962824498284596,
+        "positive": 385,
+        "negative": 385,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "maxRise": 0
+    },
+    {
+      "n": 48,
+      "seed": 7,
+      "k": 1,
+      "initial": {
+        "t": 0,
+        "energyPerBond": 1.0037955552161302,
+        "order": 0.021962824498284596,
+        "positive": 385,
+        "negative": 385,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "final": {
+        "t": 60.00000000000058,
+        "energyPerBond": 0.030790657617958548,
+        "order": 0.34053401717493625,
+        "positive": 7,
+        "negative": 7,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "maxRise": 0
+    },
+    {
+      "n": 48,
+      "seed": 29,
+      "k": 0,
+      "initial": {
+        "t": 0,
+        "energyPerBond": 0.9837958015927253,
+        "order": 0.0056266108785829145,
+        "positive": 378,
+        "negative": 378,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "final": {
+        "t": 60.00000000000058,
+        "energyPerBond": 0.9837958015927253,
+        "order": 0.0056266108785829145,
+        "positive": 378,
+        "negative": 378,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "maxRise": 0
+    },
+    {
+      "n": 48,
+      "seed": 29,
+      "k": 1,
+      "initial": {
+        "t": 0,
+        "energyPerBond": 0.9837958015927253,
+        "order": 0.0056266108785829145,
+        "positive": 378,
+        "negative": 378,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "final": {
+        "t": 60.00000000000058,
+        "energyPerBond": 0.028231863538923194,
+        "order": 0.09892743190709559,
+        "positive": 7,
+        "negative": 7,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "maxRise": 0
+    },
+    {
+      "n": 48,
+      "seed": 103,
+      "k": 0,
+      "initial": {
+        "t": 0,
+        "energyPerBond": 1.0075533954714109,
+        "order": 0.00905862518047159,
+        "positive": 403,
+        "negative": 403,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "final": {
+        "t": 60.00000000000058,
+        "energyPerBond": 1.0075533954714109,
+        "order": 0.00905862518047159,
+        "positive": 403,
+        "negative": 403,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "maxRise": 0
+    },
+    {
+      "n": 48,
+      "seed": 103,
+      "k": 1,
+      "initial": {
+        "t": 0,
+        "energyPerBond": 1.0075533954714109,
+        "order": 0.00905862518047159,
+        "positive": 403,
+        "negative": 403,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "final": {
+        "t": 60.00000000000058,
+        "energyPerBond": 0.017918525333062783,
+        "order": 0.26427762673346367,
+        "positive": 4,
+        "negative": 4,
+        "net": 0,
+        "ambiguous": 0
+      },
+      "maxRise": 0
+    }
+  ]
+}
