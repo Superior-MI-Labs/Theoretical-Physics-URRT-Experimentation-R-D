@@ -17,6 +17,8 @@ URRT / Primordial is speculative theoretical physics R&D. A unified self-interac
 - 008: 1D quantum double-Gaussian-well control. Computes discrete eigenstates and splitting; prescribed external potentials do not demonstrate mutual binding of emergent structures.
 - 009: radial Schrödinger hydrogen-like benchmark, finite-difference eigenproblem. Coulomb potential and electron mass are inputs, energies computed independently then compared with analytic references. Fixed nucleus and one electron only. Not an atom derived from URRT.
 
+- 010: exploratory discrete nonlinear Schrödinger field with bounded tanh response. Uniform equilibrium, externally applied phase imprint, linear/focusing/defocusing controls, norm-preserving symmetric split evolution. Physical energy is approximate between imprints; no literal vacuum creation or emergent spacetime. A stronger unsaturated focusing prototype failed the energy-drift control and was not released. The saturating response and smaller timestep are explicit modeling choices.
+
 ## Exploration policy
 URRT is a historical working hypothesis, not a required conclusion. Preserve competing models and negative outcomes. Treat philosophical concepts as prompts for measurable experiments rather than physical axioms. Continuous run mode is the default in 005–007; original timed trials remain selectable, with unchanged numerical engines. Rolling history is capped to avoid unbounded memory growth; recorded baseline datasets remain unchanged.
 

@@ -81,6 +81,15 @@ const registry = {
       "description": "Numerical radial atomic eigenstates, energy levels and density views.",
       "kind": "quantum-control",
       "revision": 1
+    },
+    {
+      "id": "010",
+      "name": "010 · Expression",
+      "title": "Expression field playground",
+      "path": "experiments/010-expression.html",
+      "description": "Continuous interactive phase imprinting, conserved norm and field redistribution.",
+      "kind": "exploratory-control",
+      "revision": 1
     }
   ]
 };
