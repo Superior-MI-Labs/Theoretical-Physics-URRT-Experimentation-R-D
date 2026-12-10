@@ -9,11 +9,13 @@ URRT / Primordial is speculative theoretical physics R&D. A unified self-interac
 
 - 004: exact massless 1D classical complex wave solution. Phase and mixing alter amplitude and the partition of kinetic and gradient energy, but total local energy stays fixed. No quantum measurement or gravity is modeled.
 
+- 005: 3D real invariant sector of experiment 002, smooth seeded Fourier modes and zero velocities; identical initial configurations for linear and nonlinear controls, not equal energy. Periodic domain; zero phase charge by construction. Participation measures concentration, not persistent identity. Tests vary grid, seed and amplitude; raw data in results/experiment-005.json.
+
 ## Engineering
-Static HTML, no build step or network dependencies. Index maintains the experiment registry. Archived labs run as standalone documents in an iframe. Do not silently change a previous experiment; record revisions, equations, units, assumptions and numerical settings. Measurements, rendering and physics must remain distinct. For new experiments publish controls, data and failure conditions. Do not classify configurations as particles without independent physical observables.
+Static HTML, no build step or network dependencies. The shared catalog maintains the experiment registry; each experiment has a stable independent URL. See EMBEDDING.md. Shared numerical code is separate from visualization for new labs. Archived labs run as standalone documents in an iframe. Do not silently change a previous experiment; record revisions, equations, units, assumptions and numerical settings. Measurements, rendering and physics must remain distinct. For new experiments publish controls, data and failure conditions. Do not classify configurations as particles without independent physical observables.
 
 ## Next gates
-1. Repeat nonlinear field localization in 3D, before periodic recurrences can reach the observation region; compare larger domains and resolutions.
+1. Experiment 005 establishes 3D distributed neutral baseline. Next compare isolated rotating configurations, larger domains, finer resolutions and longer times; do not infer infinite-domain stability from a periodic cube.
 2. Add neutral, globally balanced perturbations and test formation without pre-seeded particle-like states.
 3. Test coherence independently of energy and phase charge; compare with conventional stress-energy coupling, not a fitted gravity rule.
 4. Investigate quantization and interactions; compare to real quantum and particle observations. Classical field dynamics does not reproduce Bell entanglement.

@@ -1,0 +1,421 @@
+{
+  "description": "3D periodic real-field distributed seed; t=10",
+  "records": [
+    {
+      "n": 24,
+      "L": 24,
+      "dt": 0.04,
+      "rms": 0.2,
+      "seed": 7,
+      "nonlinear": false,
+      "initial": {
+        "t": 0,
+        "energy": 334.3755197321369,
+        "participation": 0.4046083925079328,
+        "peakRatio": 10.773997081069428,
+        "mean": 1.242415378396352e-16,
+        "phaseCharge": 0
+      },
+      "final": {
+        "t": 9.999999999999963,
+        "energy": 334.26673761527485,
+        "participation": 0.5150997060519372,
+        "peakRatio": 8.571681430227597,
+        "mean": -8.644504543770999e-18,
+        "phaseCharge": 0
+      },
+      "maxError": 0.00043096851103952005,
+      "minParticipation": 0.3375611813135851
+    },
+    {
+      "n": 24,
+      "L": 24,
+      "dt": 0.04,
+      "rms": 0.2,
+      "seed": 7,
+      "nonlinear": true,
+      "initial": {
+        "t": 0,
+        "energy": 304.9413346054984,
+        "participation": 0.46162747623567724,
+        "peakRatio": 7.832855331082272,
+        "mean": 1.242415378396352e-16,
+        "phaseCharge": 0
+      },
+      "final": {
+        "t": 9.999999999999963,
+        "energy": 304.8831761129159,
+        "participation": 0.36139692375965365,
+        "peakRatio": 13.67809985203168,
+        "mean": -0.000365574894694896,
+        "phaseCharge": 0
+      },
+      "maxError": 0.00029810531920559935,
+      "minParticipation": 0.2909748889836857
+    },
+    {
+      "n": 24,
+      "L": 24,
+      "dt": 0.04,
+      "rms": 0.2,
+      "seed": 29,
+      "nonlinear": false,
+      "initial": {
+        "t": 0,
+        "energy": 334.37551973213704,
+        "participation": 0.4319902460577465,
+        "peakRatio": 8.78381397742274,
+        "mean": -7.180229276375298e-17,
+        "phaseCharge": 0
+      },
+      "final": {
+        "t": 9.999999999999963,
+        "energy": 334.2667376152747,
+        "participation": 0.5195337765847474,
+        "peakRatio": 7.206111810417338,
+        "mean": 5.670176583919099e-17,
+        "phaseCharge": 0
+      },
+      "maxError": 0.00043096851103263667,
+      "minParticipation": 0.36395174804525743
+    },
+    {
+      "n": 24,
+      "L": 24,
+      "dt": 0.04,
+      "rms": 0.2,
+      "seed": 29,
+      "nonlinear": true,
+      "initial": {
+        "t": 0,
+        "energy": 306.00881944993904,
+        "participation": 0.48110514920815584,
+        "peakRatio": 6.6945221188766,
+        "mean": -7.180229276375298e-17,
+        "phaseCharge": 0
+      },
+      "final": {
+        "t": 9.999999999999963,
+        "energy": 305.9539730852263,
+        "participation": 0.36375128231011405,
+        "peakRatio": 12.930358090071083,
+        "mean": -0.000812190102462784,
+        "phaseCharge": 0
+      },
+      "maxError": 0.0002972358951124354,
+      "minParticipation": 0.31133053908541475
+    },
+    {
+      "n": 24,
+      "L": 24,
+      "dt": 0.04,
+      "rms": 0.65,
+      "seed": 7,
+      "nonlinear": false,
+      "initial": {
+        "t": 0,
+        "energy": 3531.841427170686,
+        "participation": 0.4046083925079328,
+        "peakRatio": 10.773997081069457,
+        "mean": 5.4643789493269423e-17,
+        "phaseCharge": 0
+      },
+      "final": {
+        "t": 9.999999999999963,
+        "energy": 3530.6924160613435,
+        "participation": 0.5150997060519393,
+        "peakRatio": 8.57168143022758,
+        "mean": -7.772123351280347e-17,
+        "phaseCharge": 0
+      },
+      "maxError": 0.00043096851103296974,
+      "minParticipation": 0.3375611813135876
+    },
+    {
+      "n": 24,
+      "L": 24,
+      "dt": 0.04,
+      "rms": 0.65,
+      "seed": 7,
+      "nonlinear": true,
+      "initial": {
+        "t": 0,
+        "energy": 5261.722677654164,
+        "participation": 0.04765991008923024,
+        "peakRatio": 111.31235935872948,
+        "mean": 5.4643789493269423e-17,
+        "phaseCharge": 0
+      },
+      "final": {
+        "t": 9.999999999999963,
+        "energy": 5231.405715594649,
+        "participation": 0.3809650275988394,
+        "peakRatio": 51.267096900526546,
+        "mean": 0.014245581357090267,
+        "phaseCharge": 0
+      },
+      "maxError": 0.006499206949701519,
+      "minParticipation": 0.04765991008923024
+    },
+    {
+      "n": 24,
+      "L": 24,
+      "dt": 0.04,
+      "rms": 0.65,
+      "seed": 29,
+      "nonlinear": false,
+      "initial": {
+        "t": 0,
+        "energy": 3531.841427170681,
+        "participation": 0.43199024605774033,
+        "peakRatio": 8.783813977422781,
+        "mean": 1.2175590397012215e-16,
+        "phaseCharge": 0
+      },
+      "final": {
+        "t": 9.999999999999963,
+        "energy": 3530.6924160613266,
+        "participation": 0.5195337765847433,
+        "peakRatio": 7.2061118104173545,
+        "mean": 4.549232004477141e-17,
+        "phaseCharge": 0
+      },
+      "maxError": 0.0004309685110351902,
+      "minParticipation": 0.3639517480452478
+    },
+    {
+      "n": 24,
+      "L": 24,
+      "dt": 0.04,
+      "rms": 0.65,
+      "seed": 29,
+      "nonlinear": true,
+      "initial": {
+        "t": 0,
+        "energy": 4441.577259671256,
+        "participation": 0.0935686700001894,
+        "peakRatio": 68.53020412352043,
+        "mean": 1.2175590397012215e-16,
+        "phaseCharge": 0
+      },
+      "final": {
+        "t": 9.999999999999963,
+        "energy": 4427.724286464247,
+        "participation": 0.5725541446476309,
+        "peakRatio": 7.347894012442801,
+        "mean": -0.05562857379273734,
+        "phaseCharge": 0
+      },
+      "maxError": 0.0034966534693595674,
+      "minParticipation": 0.0935686700001894
+    },
+    {
+      "n": 36,
+      "L": 24,
+      "dt": 0.04,
+      "rms": 0.2,
+      "seed": 7,
+      "nonlinear": false,
+      "initial": {
+        "t": 0,
+        "energy": 334.84519058769797,
+        "participation": 0.4059696389352508,
+        "peakRatio": 10.938180907324865,
+        "mean": -3.6117823219337963e-16,
+        "phaseCharge": 0
+      },
+      "final": {
+        "t": 9.999999999999963,
+        "energy": 334.73729674809533,
+        "participation": 0.5196659756479123,
+        "peakRatio": 8.689916772013056,
+        "mean": 2.577509964722206e-16,
+        "phaseCharge": 0
+      },
+      "maxError": 0.00043203184644746706,
+      "minParticipation": 0.3377524193268798
+    },
+    {
+      "n": 36,
+      "L": 24,
+      "dt": 0.04,
+      "rms": 0.2,
+      "seed": 7,
+      "nonlinear": true,
+      "initial": {
+        "t": 0,
+        "energy": 305.41100546106134,
+        "participation": 0.4631779552318205,
+        "peakRatio": 7.896835165181499,
+        "mean": -3.6117823219337963e-16,
+        "phaseCharge": 0
+      },
+      "final": {
+        "t": 9.999999999999963,
+        "energy": 305.3525258769764,
+        "participation": 0.36969917263119156,
+        "peakRatio": 14.256673488930435,
+        "mean": -0.00044311245953323705,
+        "phaseCharge": 0
+      },
+      "maxError": 0.00029761613165402157,
+      "minParticipation": 0.29639009070505173
+    },
+    {
+      "n": 36,
+      "L": 24,
+      "dt": 0.04,
+      "rms": 0.2,
+      "seed": 29,
+      "nonlinear": false,
+      "initial": {
+        "t": 0,
+        "energy": 334.8451905876971,
+        "participation": 0.43344959661310073,
+        "peakRatio": 8.811391138311219,
+        "mean": 1.765586800371072e-16,
+        "phaseCharge": 0
+      },
+      "final": {
+        "t": 9.999999999999963,
+        "energy": 334.73729674809726,
+        "participation": 0.5236221424269215,
+        "peakRatio": 7.16442774452572,
+        "mean": -4.9684717169626534e-17,
+        "phaseCharge": 0
+      },
+      "maxError": 0.0004320318464428041,
+      "minParticipation": 0.3642230808262629
+    },
+    {
+      "n": 36,
+      "L": 24,
+      "dt": 0.04,
+      "rms": 0.2,
+      "seed": 29,
+      "nonlinear": true,
+      "initial": {
+        "t": 0,
+        "energy": 306.47849030550015,
+        "participation": 0.4827521796901143,
+        "peakRatio": 6.696065959501015,
+        "mean": 1.765586800371072e-16,
+        "phaseCharge": 0
+      },
+      "final": {
+        "t": 9.999999999999963,
+        "energy": 306.42332251806357,
+        "participation": 0.37067641819184244,
+        "peakRatio": 12.638654204224084,
+        "mean": -0.0007540076326945001,
+        "phaseCharge": 0
+      },
+      "maxError": 0.00029675080184288216,
+      "minParticipation": 0.3165083348144205
+    },
+    {
+      "n": 36,
+      "L": 24,
+      "dt": 0.04,
+      "rms": 0.65,
+      "seed": 7,
+      "nonlinear": false,
+      "initial": {
+        "t": 0,
+        "energy": 3536.8023255825356,
+        "participation": 0.4059696389352461,
+        "peakRatio": 10.938180907324938,
+        "mean": -5.654722613035289e-16,
+        "phaseCharge": 0
+      },
+      "final": {
+        "t": 9.999999999999963,
+        "energy": 3535.6626969017457,
+        "participation": 0.5196659756479076,
+        "peakRatio": 8.689916772013126,
+        "mean": 2.323530028645807e-16,
+        "phaseCharge": 0
+      },
+      "maxError": 0.00043203184644835524,
+      "minParticipation": 0.33775241932688466
+    },
+    {
+      "n": 36,
+      "L": 24,
+      "dt": 0.04,
+      "rms": 0.65,
+      "seed": 7,
+      "nonlinear": true,
+      "initial": {
+        "t": 0,
+        "energy": 5266.68357606602,
+        "participation": 0.047767841405605416,
+        "peakRatio": 118.73515142804175,
+        "mean": -5.654722613035289e-16,
+        "phaseCharge": 0
+      },
+      "final": {
+        "t": 9.999999999999963,
+        "energy": 5236.487579892519,
+        "participation": 0.5200996536510576,
+        "peakRatio": 10.42563780684269,
+        "mean": 0.018447379878477884,
+        "phaseCharge": 0
+      },
+      "maxError": 0.00616906701230735,
+      "minParticipation": 0.047767841405605416
+    },
+    {
+      "n": 36,
+      "L": 24,
+      "dt": 0.04,
+      "rms": 0.65,
+      "seed": 29,
+      "nonlinear": false,
+      "initial": {
+        "t": 0,
+        "energy": 3536.802325582544,
+        "participation": 0.4334495966131028,
+        "peakRatio": 8.811391138311231,
+        "mean": -1.2108203290790927e-16,
+        "phaseCharge": 0
+      },
+      "final": {
+        "t": 9.999999999999963,
+        "energy": 3535.662696901711,
+        "participation": 0.5236221424269065,
+        "peakRatio": 7.164427744525887,
+        "mean": 5.625346534419468e-16,
+        "phaseCharge": 0
+      },
+      "maxError": 0.00043203184643503256,
+      "minParticipation": 0.364223080826259
+    },
+    {
+      "n": 36,
+      "L": 24,
+      "dt": 0.04,
+      "rms": 0.65,
+      "seed": 29,
+      "nonlinear": true,
+      "initial": {
+        "t": 0,
+        "energy": 4446.538158083144,
+        "participation": 0.09382628052353562,
+        "peakRatio": 69.96587079105463,
+        "mean": -1.2108203290790927e-16,
+        "phaseCharge": 0
+      },
+      "final": {
+        "t": 9.999999999999963,
+        "energy": 4432.65990632598,
+        "participation": 0.5168486156550243,
+        "peakRatio": 8.800405693255469,
+        "mean": -0.05636832283937413,
+        "phaseCharge": 0
+      },
+      "maxError": 0.0034842097210352474,
+      "minParticipation": 0.09382628052353562
+    }
+  ]
+}
