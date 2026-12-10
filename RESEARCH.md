@@ -14,6 +14,9 @@ URRT / Primordial is speculative theoretical physics R&D. A unified self-interac
 - 006: 2D periodic XY gradient-flow relaxation from seeded independent phases; compare no interaction. Compact phases imply integer plaquette windings; random seeds already contain defects. Energy decreases rather than being conserved. Net winding vanishes on torus absent branch-cut ambiguity. No physical particle or quantum interpretation.
 - 007: coordinate-free complete weighted oscillator network, seeded phases and frequencies, explicit phase-alignment adaptation versus fixed links. Thresholded graph reach is a diagnostic, not a derivation of dimensions. Adaptive weight history is a toy memory mechanism, not consciousness. No target geometry or clusters are encoded; agreement preference is explicit.
 
+- 008: 1D quantum double-Gaussian-well control. Computes discrete eigenstates and splitting; prescribed external potentials do not demonstrate mutual binding of emergent structures.
+- 009: radial Schrödinger hydrogen-like benchmark, finite-difference eigenproblem. Coulomb potential and electron mass are inputs, energies computed independently then compared with analytic references. Fixed nucleus and one electron only. Not an atom derived from URRT.
+
 ## Engineering
 Static HTML, no build step or network dependencies. The shared catalog maintains the experiment registry; each experiment has a stable independent URL. See EMBEDDING.md. Shared numerical code is separate from visualization for new labs. Archived labs run as standalone documents in an iframe. Do not silently change a previous experiment; record revisions, equations, units, assumptions and numerical settings. Measurements, rendering and physics must remain distinct. For new experiments publish controls, data and failure conditions. Do not classify configurations as particles without independent physical observables.
 
@@ -25,4 +28,4 @@ Static HTML, no build step or network dependencies. The shared catalog maintains
 5. Atomic spectra, nuclear binding, mass ratios, and periodic trends are validation targets. No hardcoded particle or atom classes.
 
 ## Publish
-GitHub Pages: Settings → Pages → Build and deployment → Deploy from a branch → main / (root). No workflow or external service needed. For local use run python3 -m http.server 8000 in the repository and open http://localhost:8000.
+GitHub Pages: Settings → Pages → Build and deployment → Source → GitHub Actions. The repository workflow validates the catalog, runs quantum tests, and deploys the static laboratory on pushes to main. If Pages is disabled, an administrator must enable it first. For local use run python3 -m http.server 8000 in the repository and open http://localhost:8000.

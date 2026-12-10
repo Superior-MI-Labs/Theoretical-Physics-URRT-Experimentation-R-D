@@ -63,6 +63,24 @@ const registry = {
       "description": "Adaptive phase relationships, fixed control, graph reach and memory.",
       "kind": "numerical-control",
       "revision": 1
+    },
+    {
+      "id": "008",
+      "name": "008 · Binding",
+      "title": "Coupled bound states",
+      "path": "experiments/008-binding.html",
+      "description": "Numerically solved quantum double-well states and energy splitting.",
+      "kind": "quantum-control",
+      "revision": 1
+    },
+    {
+      "id": "009",
+      "name": "009 · Hydrogen",
+      "title": "Hydrogen benchmark",
+      "path": "experiments/009-hydrogen.html",
+      "description": "Numerical radial atomic eigenstates, energy levels and density views.",
+      "kind": "quantum-control",
+      "revision": 1
     }
   ]
 };
