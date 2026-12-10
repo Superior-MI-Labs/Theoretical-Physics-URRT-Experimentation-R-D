@@ -22,6 +22,7 @@ jobs:
       - run: node tests/quantum.cjs
       - run: node tests/organization.cjs
       - run: node tests/expression.cjs
+      - run: node tests/structure.cjs
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p _site

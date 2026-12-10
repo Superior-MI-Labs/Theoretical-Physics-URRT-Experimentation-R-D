@@ -1,0 +1,544 @@
+{
+  "records": [
+    {
+      "n": 48,
+      "seed": 7,
+      "mode": "random",
+      "initial": {
+        "steps": 0,
+        "accepted": 0,
+        "edges": 96,
+        "triangles": 10,
+        "transitivity": 0.08498583569405099,
+        "clustering": 0.07136243386243386,
+        "diameter": 6,
+        "meanDistance": 2.9131205673758864,
+        "maxDegree": 10,
+        "balls": [
+          1,
+          5,
+          16.666666666666668,
+          34.916666666666664,
+          45.625,
+          47.875,
+          48
+        ]
+      },
+      "final": {
+        "steps": 1440,
+        "accepted": 1286,
+        "edges": 96,
+        "triangles": 8,
+        "transitivity": 0.06818181818181818,
+        "clustering": 0.07177579365079366,
+        "diameter": 6,
+        "meanDistance": 2.8900709219858154,
+        "maxDegree": 8,
+        "balls": [
+          1,
+          5,
+          16.666666666666668,
+          35.666666666666664,
+          46,
+          47.833333333333336,
+          48
+        ]
+      }
+    },
+    {
+      "n": 48,
+      "seed": 7,
+      "mode": "closure",
+      "initial": {
+        "steps": 0,
+        "accepted": 0,
+        "edges": 96,
+        "triangles": 10,
+        "transitivity": 0.08498583569405099,
+        "clustering": 0.07136243386243386,
+        "diameter": 6,
+        "meanDistance": 2.9131205673758864,
+        "maxDegree": 10,
+        "balls": [
+          1,
+          5,
+          16.666666666666668,
+          34.916666666666664,
+          45.625,
+          47.875,
+          48
+        ]
+      },
+      "final": {
+        "steps": 1440,
+        "accepted": 1247,
+        "edges": 96,
+        "triangles": 49,
+        "transitivity": 0.2854368932038835,
+        "clustering": 0.37007275132275136,
+        "diameter": 7,
+        "meanDistance": 3.0691489361702127,
+        "maxDegree": 12,
+        "balls": [
+          1,
+          5,
+          15.875,
+          31.625,
+          43.041666666666664,
+          47.25,
+          47.958333333333336
+        ]
+      }
+    },
+    {
+      "n": 48,
+      "seed": 29,
+      "mode": "random",
+      "initial": {
+        "steps": 0,
+        "accepted": 0,
+        "edges": 96,
+        "triangles": 11,
+        "transitivity": 0.09016393442622951,
+        "clustering": 0.10562169312169312,
+        "diameter": 6,
+        "meanDistance": 2.8395390070921986,
+        "maxDegree": 10,
+        "balls": [
+          1,
+          5,
+          16.958333333333332,
+          36.541666666666664,
+          47.083333333333336,
+          47.958333333333336,
+          48
+        ]
+      },
+      "final": {
+        "steps": 1440,
+        "accepted": 1270,
+        "edges": 96,
+        "triangles": 10,
+        "transitivity": 0.08174386920980926,
+        "clustering": 0.10453042328042328,
+        "diameter": 6,
+        "meanDistance": 2.9326241134751774,
+        "maxDegree": 9,
+        "balls": [
+          1,
+          5,
+          16.791666666666668,
+          34.208333333333336,
+          45.333333333333336,
+          47.833333333333336,
+          48
+        ]
+      }
+    },
+    {
+      "n": 48,
+      "seed": 29,
+      "mode": "closure",
+      "initial": {
+        "steps": 0,
+        "accepted": 0,
+        "edges": 96,
+        "triangles": 11,
+        "transitivity": 0.09016393442622951,
+        "clustering": 0.10562169312169312,
+        "diameter": 6,
+        "meanDistance": 2.8395390070921986,
+        "maxDegree": 10,
+        "balls": [
+          1,
+          5,
+          16.958333333333332,
+          36.541666666666664,
+          47.083333333333336,
+          47.958333333333336,
+          48
+        ]
+      },
+      "final": {
+        "steps": 1440,
+        "accepted": 1256,
+        "edges": 96,
+        "triangles": 33,
+        "transitivity": 0.19760479041916168,
+        "clustering": 0.22044101731601728,
+        "diameter": 6,
+        "meanDistance": 2.9618794326241136,
+        "maxDegree": 12,
+        "balls": [
+          1,
+          5,
+          17.416666666666668,
+          33.916666666666664,
+          44.166666666666664,
+          47.291666666666664,
+          48
+        ]
+      }
+    },
+    {
+      "n": 48,
+      "seed": 103,
+      "mode": "random",
+      "initial": {
+        "steps": 0,
+        "accepted": 0,
+        "edges": 96,
+        "triangles": 8,
+        "transitivity": 0.07079646017699115,
+        "clustering": 0.054910714285714306,
+        "diameter": 5,
+        "meanDistance": 2.9104609929078014,
+        "maxDegree": 8,
+        "balls": [
+          1,
+          5,
+          16.291666666666668,
+          34.833333333333336,
+          46.083333333333336,
+          48,
+          48
+        ]
+      },
+      "final": {
+        "steps": 1440,
+        "accepted": 1266,
+        "edges": 96,
+        "triangles": 8,
+        "transitivity": 0.06233766233766234,
+        "clustering": 0.060234788359788356,
+        "diameter": 6,
+        "meanDistance": 2.872340425531915,
+        "maxDegree": 10,
+        "balls": [
+          1,
+          5,
+          17.583333333333332,
+          36.166666666666664,
+          45.541666666666664,
+          47.708333333333336,
+          48
+        ]
+      }
+    },
+    {
+      "n": 48,
+      "seed": 103,
+      "mode": "closure",
+      "initial": {
+        "steps": 0,
+        "accepted": 0,
+        "edges": 96,
+        "triangles": 8,
+        "transitivity": 0.07079646017699115,
+        "clustering": 0.054910714285714306,
+        "diameter": 5,
+        "meanDistance": 2.9104609929078014,
+        "maxDegree": 8,
+        "balls": [
+          1,
+          5,
+          16.291666666666668,
+          34.833333333333336,
+          46.083333333333336,
+          48,
+          48
+        ]
+      },
+      "final": {
+        "steps": 1440,
+        "accepted": 1247,
+        "edges": 96,
+        "triangles": 44,
+        "transitivity": 0.25984251968503935,
+        "clustering": 0.294200937950938,
+        "diameter": 7,
+        "meanDistance": 3.125,
+        "maxDegree": 12,
+        "balls": [
+          1,
+          5,
+          16.666666666666668,
+          31.833333333333332,
+          41.083333333333336,
+          45.916666666666664,
+          47.625
+        ]
+      }
+    },
+    {
+      "n": 96,
+      "seed": 7,
+      "mode": "random",
+      "initial": {
+        "steps": 0,
+        "accepted": 0,
+        "edges": 192,
+        "triangles": 10,
+        "transitivity": 0.03870967741935484,
+        "clustering": 0.04679232804232805,
+        "diameter": 6,
+        "meanDistance": 3.318201754385965,
+        "maxDegree": 10,
+        "balls": [
+          1,
+          5,
+          19.3125,
+          52.979166666666664,
+          86.83333333333333,
+          95.64583333333333,
+          96
+        ]
+      },
+      "final": {
+        "steps": 2880,
+        "accepted": 2712,
+        "edges": 192,
+        "triangles": 13,
+        "transitivity": 0.051047120418848166,
+        "clustering": 0.05028409090909091,
+        "diameter": 6,
+        "meanDistance": 3.3478070175438597,
+        "maxDegree": 12,
+        "balls": [
+          1,
+          5,
+          19.104166666666668,
+          52.458333333333336,
+          85.14583333333333,
+          95.25,
+          96
+        ]
+      }
+    },
+    {
+      "n": 96,
+      "seed": 7,
+      "mode": "closure",
+      "initial": {
+        "steps": 0,
+        "accepted": 0,
+        "edges": 192,
+        "triangles": 10,
+        "transitivity": 0.03870967741935484,
+        "clustering": 0.04679232804232805,
+        "diameter": 6,
+        "meanDistance": 3.318201754385965,
+        "maxDegree": 10,
+        "balls": [
+          1,
+          5,
+          19.3125,
+          52.979166666666664,
+          86.83333333333333,
+          95.64583333333333,
+          96
+        ]
+      },
+      "final": {
+        "steps": 2880,
+        "accepted": 2534,
+        "edges": 192,
+        "triangles": 79,
+        "transitivity": 0.21624087591240876,
+        "clustering": 0.29831248795064574,
+        "diameter": 8,
+        "meanDistance": 3.6008771929824563,
+        "maxDegree": 19,
+        "balls": [
+          1,
+          5,
+          19.291666666666668,
+          47.229166666666664,
+          73.9375,
+          89.08333333333333,
+          94.5625
+        ]
+      }
+    },
+    {
+      "n": 96,
+      "seed": 29,
+      "mode": "random",
+      "initial": {
+        "steps": 0,
+        "accepted": 0,
+        "edges": 192,
+        "triangles": 9,
+        "transitivity": 0.035526315789473684,
+        "clustering": 0.03803736772486773,
+        "diameter": 7,
+        "meanDistance": 3.393640350877193,
+        "maxDegree": 10,
+        "balls": [
+          1,
+          5,
+          19.041666666666668,
+          52.020833333333336,
+          83.04166666666667,
+          93.79166666666667,
+          95.70833333333333
+        ]
+      },
+      "final": {
+        "steps": 2880,
+        "accepted": 2678,
+        "edges": 192,
+        "triangles": 8,
+        "transitivity": 0.032564450474898234,
+        "clustering": 0.027083333333333334,
+        "diameter": 8,
+        "meanDistance": 3.4094298245614034,
+        "maxDegree": 8,
+        "balls": [
+          1,
+          5,
+          18.875,
+          50.666666666666664,
+          82.77083333333333,
+          94.02083333333333,
+          95.79166666666667
+        ]
+      }
+    },
+    {
+      "n": 96,
+      "seed": 29,
+      "mode": "closure",
+      "initial": {
+        "steps": 0,
+        "accepted": 0,
+        "edges": 192,
+        "triangles": 9,
+        "transitivity": 0.035526315789473684,
+        "clustering": 0.03803736772486773,
+        "diameter": 7,
+        "meanDistance": 3.393640350877193,
+        "maxDegree": 10,
+        "balls": [
+          1,
+          5,
+          19.041666666666668,
+          52.020833333333336,
+          83.04166666666667,
+          93.79166666666667,
+          95.70833333333333
+        ]
+      },
+      "final": {
+        "steps": 2880,
+        "accepted": 2465,
+        "edges": 192,
+        "triangles": 75,
+        "transitivity": 0.2054794520547945,
+        "clustering": 0.25532641548266544,
+        "diameter": 9,
+        "meanDistance": 3.6835526315789475,
+        "maxDegree": 16,
+        "balls": [
+          1,
+          5,
+          19.5625,
+          47.0625,
+          71.41666666666667,
+          85.89583333333333,
+          92.83333333333333
+        ]
+      }
+    },
+    {
+      "n": 96,
+      "seed": 103,
+      "mode": "random",
+      "initial": {
+        "steps": 0,
+        "accepted": 0,
+        "edges": 192,
+        "triangles": 10,
+        "transitivity": 0.04155124653739612,
+        "clustering": 0.030820105820105827,
+        "diameter": 7,
+        "meanDistance": 3.4600877192982455,
+        "maxDegree": 9,
+        "balls": [
+          1,
+          5,
+          18.479166666666668,
+          48.583333333333336,
+          80.85416666666667,
+          93.64583333333333,
+          95.72916666666667
+        ]
+      },
+      "final": {
+        "steps": 2880,
+        "accepted": 2682,
+        "edges": 192,
+        "triangles": 5,
+        "transitivity": 0.020718232044198894,
+        "clustering": 0.017981150793650796,
+        "diameter": 6,
+        "meanDistance": 3.374561403508772,
+        "maxDegree": 8,
+        "balls": [
+          1,
+          5,
+          18.729166666666668,
+          51.145833333333336,
+          84.52083333333333,
+          95.02083333333333,
+          96
+        ]
+      }
+    },
+    {
+      "n": 96,
+      "seed": 103,
+      "mode": "closure",
+      "initial": {
+        "steps": 0,
+        "accepted": 0,
+        "edges": 192,
+        "triangles": 10,
+        "transitivity": 0.04155124653739612,
+        "clustering": 0.030820105820105827,
+        "diameter": 7,
+        "meanDistance": 3.4600877192982455,
+        "maxDegree": 9,
+        "balls": [
+          1,
+          5,
+          18.479166666666668,
+          48.583333333333336,
+          80.85416666666667,
+          93.64583333333333,
+          95.72916666666667
+        ]
+      },
+      "final": {
+        "steps": 2880,
+        "accepted": 2535,
+        "edges": 192,
+        "triangles": 83,
+        "transitivity": 0.21521175453759722,
+        "clustering": 0.28174094424094426,
+        "diameter": 7,
+        "meanDistance": 3.449342105263158,
+        "maxDegree": 16,
+        "balls": [
+          1,
+          5,
+          20.229166666666668,
+          50.020833333333336,
+          78.97916666666667,
+          93.22916666666667,
+          95.85416666666667
+        ]
+      }
+    }
+  ]
+}

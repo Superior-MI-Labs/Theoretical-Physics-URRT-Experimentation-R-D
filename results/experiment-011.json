@@ -1,0 +1,112 @@
+{
+  "type": "numerical trial summaries (lifetimes rounded to sample interval)",
+  "n": 32,
+  "dt": 0.01,
+  "duration": 24,
+  "sampleInterval": 0.25,
+  "thresholds": [
+    1.5,
+    2,
+    3
+  ],
+  "minArea": 3,
+  "minIoU": 0.25,
+  "records": [
+    {
+      "g": -1,
+      "pair": false,
+      "maxDrift": 0.005475298146950968,
+      "longest": [
+        23,
+        19,
+        18
+      ],
+      "final": [
+        2,
+        10,
+        2
+      ],
+      "peak": 45.971868150455904
+    },
+    {
+      "g": -1,
+      "pair": true,
+      "maxDrift": 0.0022807641113679064,
+      "longest": [
+        22.75,
+        22.5,
+        22
+      ],
+      "final": [
+        13,
+        14,
+        12
+      ],
+      "peak": 25.376927502583328
+    },
+    {
+      "g": 0,
+      "pair": false,
+      "maxDrift": 7.153144678005765e-9,
+      "longest": [
+        16.25,
+        5,
+        0
+      ],
+      "final": [
+        1,
+        0,
+        0
+      ],
+      "peak": 2.3470625465914097
+    },
+    {
+      "g": 0,
+      "pair": true,
+      "maxDrift": 7.37563092110204e-9,
+      "longest": [
+        22.75,
+        9,
+        0
+      ],
+      "final": [
+        2,
+        1,
+        0
+      ],
+      "peak": 2.371738827094608
+    },
+    {
+      "g": 1,
+      "pair": false,
+      "maxDrift": 0.00002794708572975207,
+      "longest": [
+        0,
+        0,
+        0
+      ],
+      "final": [
+        0,
+        0,
+        0
+      ],
+      "peak": 1.4876724386675038
+    },
+    {
+      "g": 1,
+      "pair": true,
+      "maxDrift": 0.000027086648954799652,
+      "longest": [
+        0,
+        0,
+        0
+      ],
+      "final": [
+        0,
+        0,
+        0
+      ],
+      "peak": 1.494021580206288
+    }
+  ]
+}

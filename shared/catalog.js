@@ -90,6 +90,24 @@ const registry = {
       "description": "Continuous interactive phase imprinting, conserved norm and field redistribution.",
       "kind": "exploratory-control",
       "revision": 1
+    },
+    {
+      "id": "011",
+      "name": "011 · Identity",
+      "title": "Persistent field structures",
+      "path": "experiments/011-identity.html",
+      "description": "Track concentration regions and their lifetimes, splits and merges.",
+      "kind": "exploratory-control",
+      "revision": 1
+    },
+    {
+      "id": "012",
+      "name": "012 · Geometry",
+      "title": "Relational geometry",
+      "path": "experiments/012-geometry.html",
+      "description": "Coordinate-free graph rewiring, clustering and distance scaling.",
+      "kind": "exploratory-control",
+      "revision": 1
     }
   ]
 };

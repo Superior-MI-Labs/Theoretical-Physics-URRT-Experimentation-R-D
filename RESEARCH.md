@@ -19,6 +19,9 @@ URRT / Primordial is speculative theoretical physics R&D. A unified self-interac
 
 - 010: exploratory discrete nonlinear Schrödinger field with bounded tanh response. Uniform equilibrium, externally applied phase imprint, linear/focusing/defocusing controls, norm-preserving symmetric split evolution. Physical energy is approximate between imprints; no literal vacuum creation or emergent spacetime. A stronger unsaturated focusing prototype failed the energy-drift control and was not released. The saturating response and smaller timestep are explicit modeling choices.
 
+- 011: reuse 010's expression engine; four-connected periodic superlevel regions, minimum area 3, mutually unique overlap (IoU ≥0.25) sampled each 0.25 time units. Tracks are threshold-dependent and can represent overlapping waves; not particle identities. Six trials, three thresholds, t=24; recorded summaries and runnable regression. No permanent stability demonstrated.
+- 012: fixed-edge connected graph with random rewiring versus two-hop closure; no coordinates in the evolution. Initial random recursive tree plus random edges. Connectivity constraint and triangle preference are explicit assumptions. Graph-ball growth and clustering are diagnostics, not physical spacetime. Twelve trials across two sizes and three seeds.
+
 ## Exploration policy
 URRT is a historical working hypothesis, not a required conclusion. Preserve competing models and negative outcomes. Treat philosophical concepts as prompts for measurable experiments rather than physical axioms. Continuous run mode is the default in 005–007; original timed trials remain selectable, with unchanged numerical engines. Rolling history is capped to avoid unbounded memory growth; recorded baseline datasets remain unchanged.
 
