@@ -17,6 +17,9 @@ URRT / Primordial is speculative theoretical physics R&D. A unified self-interac
 - 008: 1D quantum double-Gaussian-well control. Computes discrete eigenstates and splitting; prescribed external potentials do not demonstrate mutual binding of emergent structures.
 - 009: radial Schrödinger hydrogen-like benchmark, finite-difference eigenproblem. Coulomb potential and electron mass are inputs, energies computed independently then compared with analytic references. Fixed nucleus and one electron only. Not an atom derived from URRT.
 
+## Exploration policy
+URRT is a historical working hypothesis, not a required conclusion. Preserve competing models and negative outcomes. Treat philosophical concepts as prompts for measurable experiments rather than physical axioms. Continuous run mode is the default in 005–007; original timed trials remain selectable, with unchanged numerical engines. Rolling history is capped to avoid unbounded memory growth; recorded baseline datasets remain unchanged.
+
 ## Engineering
 Static HTML, no build step or network dependencies. The shared catalog maintains the experiment registry; each experiment has a stable independent URL. See EMBEDDING.md. Shared numerical code is separate from visualization for new labs. Archived labs run as standalone documents in an iframe. Do not silently change a previous experiment; record revisions, equations, units, assumptions and numerical settings. Measurements, rendering and physics must remain distinct. For new experiments publish controls, data and failure conditions. Do not classify configurations as particles without independent physical observables.
 

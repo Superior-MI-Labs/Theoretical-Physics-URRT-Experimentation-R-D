@@ -17,7 +17,7 @@ const registry = {
       "path": "experiments/002-localization.html",
       "description": "Compare linear and nonlinear complex fields, phase charge and energy.",
       "kind": "numerical-control",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "003",
@@ -44,7 +44,7 @@ const registry = {
       "path": "experiments/005-formation.html",
       "description": "3D distributed neutral initial conditions, linear and nonlinear comparison.",
       "kind": "numerical-control",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "006",
@@ -53,7 +53,7 @@ const registry = {
       "path": "experiments/006-topology.html",
       "description": "Dissipative XY field: phase defects, annihilation and organization.",
       "kind": "numerical-control",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "007",
@@ -62,7 +62,7 @@ const registry = {
       "path": "experiments/007-relations.html",
       "description": "Adaptive phase relationships, fixed control, graph reach and memory.",
       "kind": "numerical-control",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "008",
