@@ -7,6 +7,8 @@ URRT / Primordial is speculative theoretical physics R&D. A unified self-interac
 - 002: archived 2D complex scalar field, periodic domain and nonlinear potential. Prior finite-time localization with a seeded rotating field. Phase charge is continuous, not electric charge. Global charge conservation does not demonstrate confinement or quantization. Raw records are preserved.
 - 003: analytic Newtonian control with prescribed spherical core and compensating shell. Signed density perturbation has total 1-f; external acceleration is exactly (1-f)/r². Core-only control assumes the compensating variable is not the gravitational source, so g=1/r² outside the core. Neither model derives gravity or the shell dynamics.
 
+- 004: exact massless 1D classical complex wave solution. Phase and mixing alter amplitude and the partition of kinetic and gradient energy, but total local energy stays fixed. No quantum measurement or gravity is modeled.
+
 ## Engineering
 Static HTML, no build step or network dependencies. Index maintains the experiment registry. Archived labs run as standalone documents in an iframe. Do not silently change a previous experiment; record revisions, equations, units, assumptions and numerical settings. Measurements, rendering and physics must remain distinct. For new experiments publish controls, data and failure conditions. Do not classify configurations as particles without independent physical observables.
 
