@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>URRT | Primordial Research Laboratory</title>
+<style>
+:root{color-scheme:dark;--bg:#0b121a;--panel:#131e2b;--line:#304158;--muted:#a1b2c7;--gold:#e4ad70}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e5edf5;font:14px/1.55 system-ui}header{max-width:1320px;margin:auto;padding:24px 22px 12px}h1{font-size:clamp(25px,4vw,38px);margin:0;font-weight:650;letter-spacing:-.8px}p{color:var(--muted);margin:6px 0 12px}.tag{font-size:11px;color:var(--gold);letter-spacing:2px;font-weight:700}a{color:#a9cdf6}.tabs{display:flex;gap:7px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:thin}.tabs button{white-space:nowrap;color:#c5d3e2;border:1px solid var(--line);background:var(--panel);padding:10px 13px;border-radius:8px;cursor:pointer;font:inherit}.tabs button[aria-selected=true]{color:#101820;background:var(--gold);border-color:var(--gold);font-weight:650}main{max-width:1320px;margin:auto;padding:0 22px 24px}.panel{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:18px}.toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0;color:var(--muted)}iframe{display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:750px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{padding:16px;border:1px solid var(--line);border-radius:8px;background:#101a26}h2{font-size:20px;margin:0 0 8px}h3{font-size:15px;margin:0}.note{font-size:12px;color:var(--muted)}footer{max-width:1320px;margin:auto;padding:0 22px 24px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:600px){header{padding:16px 12px 8px}main{padding:0 12px 16px}.panel{padding:12px}}
+</style></head><body><header><div class="tag">SUPERIOR MI LABS / THEORETICAL PHYSICS R&amp;D</div><h1>Primordial · URRT Laboratory</h1><p>Interactive research into minimal field interactions, localization, conservation and emergent structure.</p><nav id="tabs" class="tabs" aria-label="Research experiments"></nav></header>
+<main><section id="overview" class="panel"><h2>Research workspace</h2><p>One evolving field is our working hypothesis, not a demonstrated theory. Experiments distinguish known mathematical controls from speculative interpretations.</p><div id="cards" class="cards"></div><h2 style="margin-top:22px">Research direction</h2><p>Test boundaries and three-dimensional stability; compare phase coherence with conserved energy; investigate topological quantization, binding, and quantum correlations. Particle identities and the periodic table are validation targets, not simulation inputs.</p><p><a href="RESEARCH.md">Research protocol and limitations</a> · <a href="results/experiment-002.jsonl">Experiment 002 raw results</a></p></section>
+<section id="workspace" hidden><div class="toolbar"><span id="description"></span><a id="standalone" target="_blank" rel="noopener">Open standalone</a></div><iframe title="Active research experiment" id="frame"></iframe></section></main>
+<footer>Experimental models only. No claim of deriving physical particles, quantum mechanics or gravity. <a href="https://github.com/Superior-MI-Labs/Theoretical-Physics-URRT-Experimentation-R-D">Repository</a></footer>
+<script>
+const experiments=[
+{id:'001',name:'001 · Substrate',title:'Volumetric substrate',path:'experiments/001-substrate.html',description:'Mechanical deformation and energy dispersion; 3D wireframe baseline.'},
+{id:'002',name:'002 · Localization',title:'Nonlinear field localization',path:'experiments/002-localization.html',description:'Compare linear and nonlinear complex fields, phase charge and energy.'},
+{id:'003',name:'003 · Gravity',title:'Redistribution and gravity',path:'experiments/003-gravity.html',description:'Analytic spherical compensation and Newtonian source comparison.'}
+];
+const $=id=>document.getElementById(id);let resizeObserver;
+function select(id,write=true){
+ const e=experiments.find(x=>x.id===id);id=e?e.id:'overview';
+ if(write&&location.hash!=='#'+id)location.hash=id;
+ for(const b of $('tabs').children)b.setAttribute('aria-selected',String(b.dataset.id===id));
+ $('overview').hidden=!!e;$('workspace').hidden=!e;
+ if(resizeObserver){resizeObserver.disconnect();resizeObserver=null}
+ if(e){$('description').textContent=e.description;$('standalone').href=e.path;if($('frame').getAttribute('src')!==e.path)$('frame').src=e.path;else fit()}
+ else $('frame').removeAttribute('src');
+}
+function fit(){try{const doc=$('frame').contentDocument;if(!doc||!doc.body)return;const update=()=>{$('frame').style.height=Math.max(750,doc.body.scrollHeight+12)+'px'};update();if(resizeObserver)resizeObserver.disconnect();resizeObserver=new ResizeObserver(update);resizeObserver.observe(doc.body)}catch{}}
+$('frame').addEventListener('load',fit);
+for(const e of [{id:'overview',name:'Overview'},...experiments]){
+ const b=document.createElement('button');b.type='button';b.dataset.id=e.id;b.textContent=e.name;b.onclick=()=>select(e.id);$('tabs').append(b);
+ if(e.path){const card=document.createElement('article');card.className='card';const h=document.createElement('h3');h.textContent=e.title;const p=document.createElement('p');p.textContent=e.description;const a=document.createElement('a');a.href='#'+e.id;a.textContent='Launch experiment';card.append(h,p,a);$('cards').append(card)}
+}
+window.addEventListener('hashchange',()=>select(location.hash.slice(1),false));select(location.hash.slice(1),false);
+</script></body></html>

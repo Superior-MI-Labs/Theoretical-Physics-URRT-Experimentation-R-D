@@ -1,0 +1,32 @@
+{
+  "model": "analytic spherical perturbation",
+  "outerProbe": 16,
+  "checks": [
+    {
+      "radius": 2,
+      "netMass": 0,
+      "gNet": 0,
+      "gEnergy": 0.00390625
+    },
+    {
+      "radius": 4,
+      "netMass": 0,
+      "gNet": 0,
+      "gEnergy": 0.00390625
+    },
+    {
+      "radius": 8,
+      "netMass": 0,
+      "gNet": 0,
+      "gEnergy": 0.00390625
+    },
+    {
+      "radius": 12,
+      "netMass": 0,
+      "gNet": 0,
+      "gEnergy": 0.00390625
+    }
+  ],
+  "uncompensated": 0.00390625,
+  "halfCompensated": 0.001953125
+}
