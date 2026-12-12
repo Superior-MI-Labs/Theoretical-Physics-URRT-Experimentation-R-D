@@ -16,10 +16,10 @@ function select(id,write=true){
  $('overview').hidden=!!e;$('workspace').hidden=!e;
  if(resizeObserver){resizeObserver.disconnect();resizeObserver=null}
  $('embedStatus').textContent='';$('embedCode').hidden=true;
- if(e){$('description').textContent=e.description;$('standalone').href=e.path;if($('frame').getAttribute('src')!==e.path)$('frame').src=e.path;else fit()}
+ if(e){$('frame').style.height='750px';$('description').textContent=e.description;$('standalone').href=e.path;if($('frame').getAttribute('src')!==e.path)$('frame').src=e.path;else fit()}
  else $('frame').removeAttribute('src');
 }
-function fit(){try{const doc=$('frame').contentDocument;if(!doc||!doc.body)return;const update=()=>{$('frame').style.height=Math.max(750,doc.body.scrollHeight+12)+'px'};update();if(resizeObserver)resizeObserver.disconnect();resizeObserver=new ResizeObserver(update);resizeObserver.observe(doc.body)}catch{}}
+function fit(){const e=experiments.find(x=>x.id===location.hash.slice(1));if(e?.viewport)return;try{const doc=$('frame').contentDocument;if(!doc||!doc.body)return;const update=()=>{$('frame').style.height=Math.max(750,doc.body.scrollHeight+12)+'px'};update();if(resizeObserver)resizeObserver.disconnect();resizeObserver=new ResizeObserver(update);resizeObserver.observe(doc.body)}catch{}}
 $('frame').addEventListener('load',fit);
 for(const e of [{id:'overview',name:'Overview'},...experiments]){
  const b=document.createElement('button');b.type='button';b.dataset.id=e.id;b.textContent=e.name;b.onclick=()=>select(e.id);$('tabs').append(b);
