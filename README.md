@@ -12,3 +12,6 @@ For embedding experiments into other websites or Nexus, see [EMBEDDING.md](EMBED
 
 ## Black hole lensing (013)
 The Quill & Sky’s URRT v7.3 simulation is hosted as a responsive, standalone React/Three.js experiment. It is a speculative illustration, not a calibrated physics simulation. Its equations and controls are retained; hosting adapts the UI, live brightness control, and line-buffer capacity. For local development, run `npm install` and `npm run build:black-hole` before serving the repository over HTTP or running `node tests/site.cjs`. Pages builds the bundle automatically; no external CDN is needed at runtime.
+
+## One-Field Ball Bounce (014)
+Reconstruction of Emerson Dowell & The Quill’s October 2025 concept, paired with a continuous 1D cubic nonlinear Schrödinger field. Original source was not recovered. The reconstruction uses an imposed instantaneous elastic collision rule; the field comparison uses no object IDs or collision rules. Diagnostics separate impulse conservation from global field norm, energy and momentum. Presets compare aligned and opposed phases, linear evolution and unequal pulses. Run `node tests/ball-bounce.cjs` for numerical controls, including a timestep refinement. The model is illustrative research, not a derivation of URRT or physical matter.
