@@ -118,6 +118,15 @@ const registry = {
       "kind": "illustrative-model",
       "revision": 1,
       "viewport": true
+    },
+    {
+      "id": "014",
+      "name": "014 · Ball bounce",
+      "title": "URRT Ball Bounce — One-Field Interaction",
+      "path": "experiments/014-ball-bounce.html",
+      "description": "Compare reconstructed phase-contact nodes with nonlinear wave pulses that interact through a continuous field, without collision rules.",
+      "kind": "exploratory-control",
+      "revision": 1
     }
   ]
 };
