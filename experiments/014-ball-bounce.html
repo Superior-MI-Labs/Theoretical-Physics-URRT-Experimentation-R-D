@@ -3,7 +3,7 @@
 <title>014 / One-Field Ball Bounce</title><link rel="stylesheet" href="../shared/lab.css">
 <style>
 main{max-width:1320px}.intro{max-width:900px}.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,290px);gap:12px;align-items:start}.lab .panel{margin:0}.stage{padding:10px}.switches,.transport{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.switches button[aria-pressed=true]{background:#e4ad70;color:#101820;border-color:#e4ad70;font-weight:700}.params label{font-size:12px;margin:9px 0}.params input[type=range]{margin:6px 0}.stage canvas{touch-action:none;aspect-ratio:16/9;cursor:grab}.stage canvas:active{cursor:grabbing}.sub{font-size:12px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.metrics b{font-size:clamp(13px,2vw,20px);overflow-wrap:anywhere}.metrics>div{padding:9px}.metrics small{display:block;color:var(--muted)}.status{font-size:12px;min-height:1.5em}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.swatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.note{font-size:12px;color:var(--muted)}[hidden]{display:none!important}.plot{aspect-ratio:5/1}.preset{display:flex;flex-wrap:wrap;gap:5px}.preset button{font-size:12px;padding:6px 9px}
-@media(max-width:760px){.lab{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.stage canvas{aspect-ratio:4/3}}
+@media(max-width:760px){.lab{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body><main>
 <div class="tag">PRIMORDIAL / EXPLORATION 014 / ONE-FIELD INTERACTION</div>
 <h1>URRT Ball Bounce</h1><p class="intro">From imposed collisions to interacting patterns. Explore how localized wave structures can approach, merge, separate or redistribute without a contact rule.</p>
@@ -95,13 +95,13 @@ function renderStage(){
  for(let i=-4;i<=4;i++){const z=i*.6;path(c,[P(-L,0,z),P(L,0,z)],"#243349")}
  path(c,[P(-L,0,0),P(L,0,0)],"#637a99",1.3);
  if(mode==="field"){
-   const {n}=model.o,scale=1.6,upper=[],lower=[];
+   const {n}=model.o,scale=3.1/Math.max(4,lastMeasure.peak),upper=[],lower=[];
    for(let i=0;i<n;i++){
      const x=-L+i*model.dx,a=model.re[i],b=model.im[i],rho=a*a+b*b,amp=Math.sqrt(rho);
      upper.push(P(x,Math.min(3.4,rho*scale),0));lower.push(P(x,0,0));
      if(i%2===0){
        const phase=Math.atan2(b,a),hue=(phase*180/Math.PI+360)%360;
-       path(c,[P(x,0,0),P(x,Math.min(3.4,amp*1.6),Math.cos(phase)*amp*.8)],"hsla("+hue+",90%,65%,"+Math.min(.9,.06+amp*.72)+")",2.4);
+       path(c,[P(x,0,0),P(x,Math.min(3.4,amp*1.4),Math.cos(phase)*amp*.8)],"hsla("+hue+",90%,65%,"+Math.min(.9,.06+amp*.72)+")",2.4);
      }
    }
    c.beginPath();upper.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));for(let i=lower.length-1;i>=0;i--)c.lineTo(lower[i][0],lower[i][1]);c.closePath();c.fillStyle="rgba(228,173,112,.14)";c.fill();
@@ -148,7 +148,7 @@ function plot(){
  for(let j=0;j<=4;j++){const y=H-26-(H-43)*j/4;path(c,[[margin,y],[W-12,y]],"#233448");c.fillStyle="#a1b2c7";c.font="12px system-ui";c.fillText((max*j/4).toFixed(2),4,y+4)}
  for(const [key,col] of series)path(c,history.map(m=>[margin+(W-margin-12)*(m.t-t0)/(t1-t0),H-26-(H-43)*m[key]/max]),col,2);
  c.fillStyle="#a1b2c7";c.fillText(t0.toFixed(1),margin,H-7);c.fillText(t1.toFixed(1),W-50,H-7);
- $("plotLegend").textContent=mode==="field"?"Gold: peak density · blue: central-region norm. Rolling history.":"Gold: total node kinetic energy · blue: phase alignment. Rolling history.";
+ $("plotLegend").textContent=mode==="field"?"Gold: peak density · blue: central-region norm. Rolling history; stage density height auto-scales above peak 4.":"Gold: total node kinetic energy · blue: phase alignment. Rolling history.";
 }
 function render(){renderStage();updateMetrics();plot()}
 $("fieldMode").onclick=()=>select("field");$("phaseMode").onclick=()=>select("phase");
