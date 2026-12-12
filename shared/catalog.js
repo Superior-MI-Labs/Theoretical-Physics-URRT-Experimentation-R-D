@@ -127,6 +127,15 @@ const registry = {
       "description": "Compare reconstructed phase-contact nodes with nonlinear wave pulses that interact through a continuous field, without collision rules.",
       "kind": "exploratory-control",
       "revision": 1
+    },
+    {
+      "id": "015",
+      "name": "015 · Field ensemble",
+      "title": "Organization through interaction",
+      "path": "experiments/015-field-ensemble.html",
+      "description": "Two-dimensional nonlinear field evolution, multi-pulse interactions, phase-only disturbances and conservation diagnostics.",
+      "kind": "exploratory-control",
+      "revision": 1
     }
   ]
 };
