@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>014 / One-Field Ball Bounce</title><link rel="stylesheet" href="../shared/lab.css">
+<style>
+main{max-width:1320px}.intro{max-width:900px}.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,290px);gap:12px;align-items:start}.lab .panel{margin:0}.stage{padding:10px}.switches,.transport{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.switches button[aria-pressed=true]{background:#e4ad70;color:#101820;border-color:#e4ad70;font-weight:700}.params label{font-size:12px;margin:9px 0}.params input[type=range]{margin:6px 0}.stage canvas{touch-action:none;aspect-ratio:16/9;cursor:grab}.stage canvas:active{cursor:grabbing}.sub{font-size:12px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.metrics b{font-size:clamp(13px,2vw,20px);overflow-wrap:anywhere}.metrics>div{padding:9px}.metrics small{display:block;color:var(--muted)}.status{font-size:12px;min-height:1.5em}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.swatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.note{font-size:12px;color:var(--muted)}[hidden]{display:none!important}.plot{aspect-ratio:5/1}.preset{display:flex;flex-wrap:wrap;gap:5px}.preset button{font-size:12px;padding:6px 9px}
+@media(max-width:760px){.lab{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.stage canvas{aspect-ratio:4/3}}
+</style></head><body><main>
+<div class="tag">PRIMORDIAL / EXPLORATION 014 / ONE-FIELD INTERACTION</div>
+<h1>URRT Ball Bounce</h1><p class="intro">From imposed collisions to interacting patterns. Explore how localized wave structures can approach, merge, separate or redistribute without a contact rule.</p>
+<div class="switches" aria-label="Interaction model"><button id="fieldMode" aria-pressed="true">Continuous field</button><button id="phaseMode" aria-pressed="false">Original concept · reconstruction</button></div>
+<div class="lab">
+<section class="panel stage"><h2 id="viewTitle">One field · two localized pulses</h2>
+<canvas id="stage" width="960" height="540" aria-label="Interactive visualization of field density or reconstructed coherence nodes"></canvas>
+<div class="legend" id="legend"></div><p class="sub">Drag to rotate the illustrative projection. The numerical field has one spatial dimension; the ribbon and volume are visual encodings, not additional physical dimensions.</p>
+<div class="transport"><button id="run">Pause</button><button id="step">Step</button><button id="reset">Reset</button><button id="camera">Recenter view</button><button id="export">Export JSON</button></div>
+<p class="status" id="status" role="status"></p>
+</section>
+<section class="panel params"><h2>Experiment settings</h2><div id="presetField" class="preset"><button data-preset="opposed">Opposite phase</button><button data-preset="aligned">Aligned phase</button><button data-preset="linear">Linear control</button><button data-preset="unequal">Unequal pulses</button></div>
+<div id="fieldParams"></div><div id="phaseParams" hidden></div>
+<label>Simulation rate <output id="speedOut">6</output><input id="speed" type="range" min="1" max="18" step="1" value="6"></label>
+<p class="note">Changing a model parameter resets the initial state and measurement baseline. Rate and camera changes do not reset it.</p>
+</section></div>
+<section class="panel"><h2>Measured quantities</h2><div id="metrics" class="metrics"></div><p id="detail" class="sub"></p>
+<canvas id="plot" class="plot" width="960" height="192" aria-label="Rolling interaction history"></canvas><p id="plotLegend" class="sub"></p></section>
+<section class="panel"><h2>What is being tested?</h2>
+<p><strong>Original concept, reconstructed:</strong> two harmonic phase nodes with frequencies ω₁/ω₂, coherence parameters C₁/C₂, coupling κ, field half-width L and base radius R. Radius = R[1 + (1 − C)|x|/L], effective mass ∝ radius³. Their contact triggers the conventional unequal-mass elastic collision formula at the instantaneous masses. It conserves kinetic energy and momentum during that mathematical impulse, not necessarily during subsequent evolution. Variable masses, coupling and imposed boundaries preclude a claim of total field-energy conservation. C is a model parameter, not a quantum measurement.</p>
+<p><strong>Continuous field:</strong> i∂ₜψ = −½∂ₓ²ψ − g|ψ|²ψ, a standard focusing nonlinear Schrödinger equation (g &gt; 0), with a periodic domain and spectral split-step integration. We initialize two localized complex pulses; only the complex field is advanced. The linear control (g = 0) uses exactly the same initial profile. Relative phase, width, amplitude and velocity affect their interaction. The measured norm N = ∫|ψ|²dx, energy H = ∫(½|∂ₓψ|² − ½g|ψ|⁴)dx and momentum P = Im∫ψ*∂ₓψ dx are dimensionless diagnostics. The integration preserves norm to rounding accuracy; H and P must be checked for numerical drift.</p>
+<p>This is an exploration of field-mediated organization, not a derivation of gravity, matter, quantum measurement, or URRT's physical validity. Phase-dependent soliton interactions are already known in nonlinear wave physics. The comparison is useful precisely because the two models use different mechanisms.</p>
+<p>Original concept: Emerson Dowell &amp; The Quill, October 2025. This is a new implementation from the published description, not the recovered v2 source. Numerical comparison and visualization: Superior MI Labs.</p>
+</section>
+</main><script src="../shared/ball-bounce.js"></script><script>
+"use strict";
+const $=id=>document.getElementById(id),{PhaseBounce,OneField}=BallBounce;
+const fieldDefaults={L:24,width:1,velocity:.85,delta:Math.PI,g:1,separation:6,amplitude2:1};
+const phaseDefaults={L:8,R:.85,c1:.8,c2:.55,w1:.9,w2:1.1,k:.25};
+let fSettings={...fieldDefaults},pSettings={...phaseDefaults},mode="field",model,running=true,history=[],lastMeasure,ref,yaw=.12,pitch=.20,drag=null,lastFrame=0;
+const defs={
+ field:[["delta","Relative phase Δφ",0,Math.PI*2,.01,2],["g","Nonlinearity g",0,2,.05,2],["velocity","Approach speed",.2,1.8,.05,2],["width","Pulse width",.7,1.6,.05,2],["separation","Initial half-separation",4,9,.25,2],["amplitude2","Right pulse amplitude",.55,1.35,.05,2],["L","Field half-width",20,32,1,0]],
+ phase:[["w1","Frequency ω₁",.2,2,.05,2],["w2","Frequency ω₂",.2,2,.05,2],["c1","Coherence C₁",0,1,.01,2],["c2","Coherence C₂",0,1,.01,2],["k","Phase coupling κ",0,2,.05,2],["L","Field half-width L",5,12,.25,2],["R","Base radius R",.35,1.4,.05,2]]
+};
+function buildControls(which){
+ const target=$(which+"Params"),settings=which==="field"?fSettings:pSettings;target.replaceChildren();
+ for(const [key,name,min,max,step,digits] of defs[which]){
+   const label=document.createElement("label"),output=document.createElement("output"),input=document.createElement("input");
+   label.textContent=name+" ";output.textContent=settings[key].toFixed(digits);input.type="range";input.min=min;input.max=max;input.step=step;input.value=settings[key];
+   input.setAttribute("aria-label",name);input.oninput=()=>{settings[key]=Number(input.value);output.textContent=settings[key].toFixed(digits);reset()};
+   label.append(output,input);target.append(label);
+ }
+}
+function reset(){
+ model=mode==="field"?new OneField(fSettings):new PhaseBounce(pSettings);history=[];ref=model.reference;
+ lastMeasure=model.measure();record();$("status").textContent="Initial state reset; new diagnostic baseline.";render();
+}
+function select(which){
+ mode=which;$("fieldMode").setAttribute("aria-pressed",String(mode==="field"));$("phaseMode").setAttribute("aria-pressed",String(mode==="phase"));
+ $("fieldParams").hidden=mode!=="field";$("phaseParams").hidden=mode!=="phase";$("presetField").hidden=mode!=="field";
+ $("viewTitle").textContent=mode==="field"?"One field · two localized pulses":"Coherence nodes · imposed elastic contact";
+ $("legend").innerHTML=mode==="field"?'<span><i class="swatch" style="background:#65cfff"></i>Phase-colored amplitude ribbon</span><span><i class="swatch" style="background:#e4ad70"></i>Density envelope</span>':'<span><i class="swatch" style="background:#65cfff"></i>Node 1</span><span><i class="swatch" style="background:#edbd72"></i>Node 2</span><span>Rings: schematic phase contours</span>';
+ reset();
+}
+function record(){
+ lastMeasure=model.measure();history.push(lastMeasure);if(history.length>700)history.shift();
+}
+function advance(n){
+ for(let i=0;i<n;i++)model.step();record();
+ if(!Number.isFinite(lastMeasure.energy)||!Number.isFinite(lastMeasure.momentum)){
+   running=false;$("run").textContent="Run";$("status").textContent="Non-finite numerical result. Reset the experiment.";
+ }else if(mode==="field"&&lastMeasure.tail/lastMeasure.norm>.025){
+   $("status").textContent="Field has reached the periodic edge; subsequent wraparound may affect interpretation.";
+ }else if(mode==="field"){
+   $("status").textContent="No collision rule or object identity is used in the field update.";
+ }else{
+   $("status").textContent=model.last?"Last contact at t = "+model.last.t.toFixed(3)+"; impulse transfer = "+model.last.transfer.toFixed(5):"Waiting for first contact.";
+ }
+}
+function projection(c,L){
+ const W=c.canvas.width,H=c.canvas.height,s=W/(2*L+5),sy=H*.14;
+ return (x,y,z=0)=>{
+   const xx=x*Math.cos(yaw)+z*Math.sin(yaw),zz=-x*Math.sin(yaw)+z*Math.cos(yaw);
+   const yy=y*Math.cos(pitch)-zz*Math.sin(pitch);
+   const depth=zz*Math.cos(pitch)+y*Math.sin(pitch);
+   const perspective=Math.max(.65,Math.min(1.35,1/(1+depth/(L*5+10))));
+   return [W/2+xx*s*perspective,H*.66-yy*sy*perspective,perspective];
+ };
+}
+function path(c,points,color,width=1){
+ c.strokeStyle=color;c.lineWidth=width;c.beginPath();
+ points.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();
+}
+function renderStage(){
+ const canvas=$("stage"),c=canvas.getContext("2d"),W=canvas.width,H=canvas.height,L=model.o.L;
+ const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#050b16");bg.addColorStop(1,"#122137");c.fillStyle=bg;c.fillRect(0,0,W,H);
+ const P=projection(c,L);
+ for(let i=-10;i<=10;i++){const x=L*i/10;path(c,[P(x,0,-2.5),P(x,0,2.5)],"#243349")}
+ for(let i=-4;i<=4;i++){const z=i*.6;path(c,[P(-L,0,z),P(L,0,z)],"#243349")}
+ path(c,[P(-L,0,0),P(L,0,0)],"#637a99",1.3);
+ if(mode==="field"){
+   const {n}=model.o,scale=1.6,upper=[],lower=[];
+   for(let i=0;i<n;i++){
+     const x=-L+i*model.dx,a=model.re[i],b=model.im[i],rho=a*a+b*b,amp=Math.sqrt(rho);
+     upper.push(P(x,Math.min(3.4,rho*scale),0));lower.push(P(x,0,0));
+     if(i%2===0){
+       const phase=Math.atan2(b,a),hue=(phase*180/Math.PI+360)%360;
+       path(c,[P(x,0,0),P(x,Math.min(3.4,amp*1.6),Math.cos(phase)*amp*.8)],"hsla("+hue+",90%,65%,"+Math.min(.9,.06+amp*.72)+")",2.4);
+     }
+   }
+   c.beginPath();upper.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));for(let i=lower.length-1;i>=0;i--)c.lineTo(lower[i][0],lower[i][1]);c.closePath();c.fillStyle="rgba(228,173,112,.14)";c.fill();
+   path(c,upper,"#e4ad70",2);
+ }else{
+   for(let i=0;i<2;i++){
+     const node=model.nodes[i],r=model.size(i),p=P(node.x,.7,0),R=Math.max(8,r*W/(2*L+5)*p[2]);
+     const col=i?"255,190,109":"91,204,255",phase=model.phase(i);
+     for(let j=0;j<4;j++){
+       const rad=R*(1.15+j*.24+.08*Math.sin(phase+j));
+       c.strokeStyle="rgba("+col+","+(0.19-j*.035)+")";c.lineWidth=1.3;c.beginPath();c.ellipse(p[0],p[1],rad,rad*.78,phase*.35,0,Math.PI*2);c.stroke();
+     }
+     const g=c.createRadialGradient(p[0]-R*.24,p[1]-R*.28,R*.04,p[0],p[1],R);g.addColorStop(0,"rgba(244,252,255,.95)");g.addColorStop(.36,"rgba("+col+",.8)");g.addColorStop(1,"rgba("+col+",.12)");
+     c.fillStyle=g;c.beginPath();c.arc(p[0],p[1],R,0,Math.PI*2);c.fill();c.strokeStyle="rgba("+col+",.85)";c.stroke();
+     c.fillStyle="#d9e9ff";c.font="12px system-ui";c.fillText("C"+(i+1)+" = "+(i?model.o.c2:model.o.c1).toFixed(2),p[0]-R,p[1]+R+20);
+   }
+ }
+ c.fillStyle="#a8bed6";c.font="13px system-ui";c.fillText("x = −"+L,18,H-18);c.fillText("x = +"+L,W-80,H-18);
+ c.fillStyle="#e5edf5";c.font="bold 15px system-ui";c.fillText(mode==="field"?"CONTINUOUS COMPLEX FIELD":"PHASE-CONTACT RECONSTRUCTION",18,28);
+ c.font="12px system-ui";c.fillStyle="#a8bed6";c.fillText("t = "+model.t.toFixed(2)+"  ·  illustrative projection",18,47);
+}
+function updateMetrics(){
+ const m=lastMeasure,rel=(x,y)=>((x-y)/Math.max(Math.abs(y),1e-12)).toExponential(2),abs=(x,y)=>(x-y).toExponential(2);
+ const items=mode==="field"?[
+ ["Field norm",m.norm.toFixed(5),"relative drift "+rel(m.norm,ref.norm)],
+ ["Hamiltonian energy",m.energy.toFixed(5),"absolute drift "+abs(m.energy,ref.energy)],
+ ["Momentum",m.momentum.toFixed(5),"absolute drift "+abs(m.momentum,ref.momentum)],
+ ["Peak density",m.peak.toFixed(4),"center norm "+m.center.toFixed(4)]
+ ]:[
+ ["Contacts",String(m.hits),"explicit contact rule"],
+ ["Oscillator energy*",m.energy.toFixed(4),"change "+abs(m.energy,ref.energy)],
+ ["Node momentum",m.momentum.toFixed(4),"change "+abs(m.momentum,ref.momentum)],
+ ["Phase alignment",m.phaseOrder.toFixed(4),"|cos(Δφ/2)|"]
+ ];
+ const target=$("metrics");target.replaceChildren();
+ for(const [name,value,sub] of items){const div=document.createElement("div"),b=document.createElement("b"),small=document.createElement("small");div.textContent=name;b.textContent=value;small.textContent=sub;div.append(b,small);target.append(div)}
+ $("detail").textContent=mode==="field"?"Kinetic "+m.kinetic.toFixed(5)+" · interaction "+m.potential.toFixed(5)+" · left/right norm "+m.left.toFixed(4)+" / "+m.right.toFixed(4)+" · edge fraction "+(100*m.tail/m.norm).toFixed(2)+"%":m.last?"Last impulse (instantaneous frozen masses): Δ kinetic energy = "+m.last.eError.toExponential(2)+" · Δ momentum = "+m.last.pError.toExponential(2)+". *Oscillator energy proxy is not a conserved field Hamiltonian.":"*Oscillator energy proxy is not a conserved field Hamiltonian; no contact yet.";
+}
+function plot(){
+ const c=$("plot").getContext("2d"),W=c.canvas.width,H=c.canvas.height,margin=45;
+ c.fillStyle="#0a111a";c.fillRect(0,0,W,H);
+ const series=mode==="field"?[["peak","#e4ad70"],["center","#65cfff"]]:[["kinetic","#e4ad70"],["phaseOrder","#65cfff"]];
+ const max=Math.max(1,...history.flatMap(m=>series.map(([key])=>m[key]))),t0=history[0]?.t??0,t1=Math.max(t0+.1,lastMeasure.t);
+ for(let j=0;j<=4;j++){const y=H-26-(H-43)*j/4;path(c,[[margin,y],[W-12,y]],"#233448");c.fillStyle="#a1b2c7";c.font="12px system-ui";c.fillText((max*j/4).toFixed(2),4,y+4)}
+ for(const [key,col] of series)path(c,history.map(m=>[margin+(W-margin-12)*(m.t-t0)/(t1-t0),H-26-(H-43)*m[key]/max]),col,2);
+ c.fillStyle="#a1b2c7";c.fillText(t0.toFixed(1),margin,H-7);c.fillText(t1.toFixed(1),W-50,H-7);
+ $("plotLegend").textContent=mode==="field"?"Gold: peak density · blue: central-region norm. Rolling history.":"Gold: total node kinetic energy · blue: phase alignment. Rolling history.";
+}
+function render(){renderStage();updateMetrics();plot()}
+$("fieldMode").onclick=()=>select("field");$("phaseMode").onclick=()=>select("phase");
+$("run").onclick=()=>{running=!running;$("run").textContent=running?"Pause":"Run"};
+$("step").onclick=()=>{running=false;$("run").textContent="Run";advance(1);render()};
+$("reset").onclick=reset;$("camera").onclick=()=>{yaw=.12;pitch=.20;renderStage()};
+$("speed").oninput=()=>{$("speedOut").textContent=$("speed").value};
+for(const button of document.querySelectorAll("[data-preset]"))button.onclick=()=>{
+ fSettings={...fieldDefaults,...({opposed:{delta:Math.PI},aligned:{delta:0},linear:{g:0,delta:Math.PI},unequal:{amplitude2:.72,delta:Math.PI/2}}[button.dataset.preset])};
+ buildControls("field");reset();
+};
+const canvas=$("stage");
+canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!drag)return;yaw=Math.max(-1.1,Math.min(1.1,yaw+(e.clientX-drag.x)*.006));pitch=Math.max(-.6,Math.min(.65,pitch+(e.clientY-drag.y)*.006));drag={x:e.clientX,y:e.clientY};renderStage()};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null};
+$("export").onclick=()=>{
+ const state=mode==="field"?{re:Array.from(model.re),im:Array.from(model.im)}:{nodes:model.nodes,lastContact:model.last};
+ const data={experiment:"014",revision:1,mode,settings:model.o,time:model.t,baseline:ref,measurement:lastMeasure,history,state};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),a=document.createElement("a");
+ a.href=url;a.download="urrt-ball-bounce-"+mode+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+function tick(now){requestAnimationFrame(tick);if(!running||now-lastFrame<32)return;lastFrame=now;advance(Number($("speed").value));render()}
+buildControls("field");buildControls("phase");select("field");requestAnimationFrame(tick);
+</script></body></html>
