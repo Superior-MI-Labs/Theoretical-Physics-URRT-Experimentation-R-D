@@ -25,6 +25,7 @@ jobs:
       - run: node tests/organization.cjs
       - run: node tests/expression.cjs
       - run: node tests/structure.cjs
+      - run: node tests/ball-bounce.cjs
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p _site
