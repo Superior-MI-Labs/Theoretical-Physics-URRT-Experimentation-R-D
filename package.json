@@ -1,0 +1,16 @@
+{
+  "name": "urrt-black-hole-host",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:black-hole": "esbuild experiments/013-black-hole.jsx --bundle --minify --format=iife --target=es2020 --outfile=experiments/013-black-hole.bundle.js"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
