@@ -108,6 +108,16 @@ const registry = {
       "description": "Coordinate-free graph rewiring, clustering and distance scaling.",
       "kind": "exploratory-control",
       "revision": 1
+    },
+    {
+      "id": "013",
+      "name": "013 · Black hole",
+      "title": "URRT black hole lensing v7.3",
+      "path": "experiments/013-black-hole.html",
+      "description": "The Quill & Sky’s speculative 3D phase-warp and photon curvature illustration, with observer, disk, and resonance controls.",
+      "kind": "illustrative-model",
+      "revision": 1,
+      "viewport": true
     }
   ]
 };
