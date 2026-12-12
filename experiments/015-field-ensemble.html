@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>015 / Field ensemble</title><link rel="stylesheet" href="../shared/lab.css"><style>
+main{max-width:1280px}.work{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px}.work .panel{margin:0}.controls2 label{margin:12px 0;font-size:12px}.buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.buttons button{padding:6px 10px}.buttons button.active{background:#e4ad70;color:#101820}canvas{touch-action:none;image-rendering:pixelated}#view{aspect-ratio:1;max-height:620px;max-width:620px;margin:auto;cursor:crosshair}.metrics b{font-size:clamp(13px,2vw,20px);overflow-wrap:anywhere}.metrics small{display:block;color:var(--muted)}.hint{font-size:12px}.plots{display:grid;grid-template-columns:1fr 1fr;gap:12px}.plots canvas{aspect-ratio:3/1} @media(max-width:740px){.work,.plots{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body><main><div class="tag">PRIMORDIAL / EXPLORATION 015 / FIELD ENSEMBLE</div><h1>Organization through interaction</h1><p>Multiple localized wave patterns, one continuous two-dimensional field. No moving objects, collision impulses or assigned identities are used in the evolution.</p>
+<div class="work"><section class="panel"><h2>Continuous field</h2><canvas id="view" width="640" height="640" aria-label="Two dimensional field density and phase; click to imprint phase"></canvas><div class="buttons"><button id="run">Pause</button><button id="step">Step</button><button id="reset">Reset</button><button id="export">Export JSON</button></div><p class="hint" id="legend"></p><p class="hint" id="status" role="status"></p></section>
+<section class="panel controls2"><h2>Initial conditions</h2><div class="buttons" id="presets"><button data-preset="triangle">Three · phase offset</button><button data-preset="aligned">Three · aligned</button><button data-preset="ring">Six · alternating</button><button data-preset="pair">Two pulses</button><button data-preset="uniform">Uniform field</button></div>
+<label>Nonlinearity g <output id="gO"></output><input id="g" type="range" min="-1" max="3" step=".1" value="1.5"></label><label>Saturation density <output id="sO"></output><input id="sat" type="range" min=".5" max="6" step=".1" value="3"></label><label>Initial phase offset scale <output id="phaseO"></output><input id="phase" type="range" min="0" max="2" step=".05" value="1"></label><label>Grid resolution<select id="n"><option value="64">64² · fast</option><option value="128" selected>128² · detail</option><option value="256">256² · high detail</option></select></label>
+<label>Visualization<select id="display"><option value="phase">Phase + density</option><option value="density">Density</option><option value="signed">Phase angle</option></select></label><label>Steps per frame <output id="rateO">3</output><input id="rate" type="range" min="1" max="12" value="3"></label>
+<h2 style="margin-top:18px">Phase imprint</h2><label>Strength <output id="imprintO">2.0</output><input id="imprint" type="range" min="-6.28" max="6.28" step=".05" value="2"></label><label>Radius <output id="radiusO">1.25</output><input id="radius" type="range" min=".5" max="3" step=".05" value="1.25"></label><p class="hint">Click the field to rotate local phase without changing local density at the instant of the imprint. This is an external intervention; the energy baseline resets. Parameter edits reset the initial condition.</p></section></div>
+<section class="panel"><h2>Diagnostics</h2><div id="metrics" class="metrics"></div><p id="detail" class="hint"></p><div class="plots"><canvas id="history" width="640" height="200"></canvas><canvas id="errors" width="640" height="200"></canvas></div><p class="hint">Left: peak density (gold), central-region norm (blue). Right: absolute energy drift (gold), norm drift (blue) since the latest reset or imprint; separate scales indicated by legend. Local maxima are thresholded measurements, not persistent particles.</p></section>
+<section class="panel"><h2>Model and limits</h2><p>Dimensionless saturating nonlinear Schrödinger equation: i∂ₜψ = −½∇²ψ − g|ψ|²/(1 + |ψ|²/s) ψ. Positive g focuses, zero g is a linear control, negative g defocuses. The saturation s is a modeling choice to limit high-density focusing, not a derived URRT law. Periodic boundary conditions, 2D spectral split-step solver, Δt = 0.012. The Hamiltonian uses the integral of the saturating response; norm and momentum are measured independently. High-frequency occupation and edge density warn of unresolved structures and periodic wraparound. Initial Gaussian pulses are not claimed to be stable solitons. A local maximum is not evidence of particle identity or binding.</p><p>Try the aligned and phase-offset three-pulse presets, then set g=0 for the same initial wave pattern. Select the uniform state and imprint phase to examine redistribution without an initial density peak. These are tests of assumed field dynamics, not proof of new physics.</p></section>
+</main><script src="../shared/ball-bounce.js"></script><script src="../shared/field-ensemble.js"></script><script>
+"use strict";
+const $=id=>document.getElementById(id),{EnsembleField}=FieldEnsemble;
+let model,preset="triangle",running=true,history=[],m,baseline,last=0,frame=0;
+const c=$("view").getContext("2d"),buffer=document.createElement("canvas"),bc=buffer.getContext("2d");
+function reset(){
+ model=new EnsembleField({n:+$("n").value,g:+$("g").value,saturation:+$("sat").value,phaseScale:+$("phase").value,preset});
+ buffer.width=buffer.height=model.o.n;history=[];baseline=model.reference;m=baseline;record();render();
+ for(const b of document.querySelectorAll("[data-preset]"))b.classList.toggle("active",b.dataset.preset===preset);
+}
+function record(){m=model.measure();history.push(m);if(history.length>400)history.shift()}
+function color(h,s,v){const f=n=>{const k=(n+h*6)%6;return Math.round(255*v*(1-s*Math.max(0,Math.min(k,4-k,1))))};return [f(5),f(3),f(1)]}
+function draw(){
+ const {n}=model.o,img=bc.createImageData(n,n),mode=$("display").value,scale=Math.max(1,m.peak);
+ for(let i=0;i<n*n;i++){
+  const a=model.re[i],b=model.im[i],rho=a*a+b*b,phase=(Math.atan2(b,a)/(2*Math.PI)+1)%1,q=Math.min(1,Math.sqrt(rho/scale));let rgb;
+  if(mode==="density")rgb=[Math.round(8+240*q),Math.round(15+165*q),Math.round(28+65*q)];
+  else rgb=color(phase,.78,mode==="signed"?(.12+.86*Math.min(1,rho/.03)):(.035+.95*q));
+  img.data[i*4]=rgb[0];img.data[i*4+1]=rgb[1];img.data[i*4+2]=rgb[2];img.data[i*4+3]=255;
+ }
+ bc.putImageData(img,0,0);c.imageSmoothingEnabled=true;c.drawImage(buffer,0,0,c.canvas.width,c.canvas.height);
+ c.strokeStyle="rgba(170,200,230,.28)";c.strokeRect(1,1,c.canvas.width-2,c.canvas.height-2);
+ c.fillStyle="rgba(0,0,0,.65)";c.fillRect(10,10,220,48);c.fillStyle="#e5edf5";c.font="bold 14px system-ui";c.fillText("ONE FIELD  /  "+n+" × "+n,20,30);c.font="12px system-ui";c.fillText("t = "+model.t.toFixed(2)+"  ·  peak "+m.peak.toFixed(3),20,47);
+ $("legend").textContent=mode==="density"?"Brightness = density (auto-scaled to max(1, peak)).":mode==="signed"?"Hue = phase; near-zero density is darkened.":"Hue = phase, brightness = sqrt(relative density).";
+}
+function plot(id,keys,colors,log=false){
+ const c=$(id).getContext("2d"),W=c.canvas.width,H=c.canvas.height,t0=history[0]?.t||0,t1=Math.max(t0+.1,m.t);
+ c.fillStyle="#0a111a";c.fillRect(0,0,W,H);
+ const vals=history.map(s=>keys.map(k=>log?Math.log10(Math.max(1e-15,Math.abs(s[k]-baseline[k]))):s[k]));
+ const lo=log?-15:0,hi=log?Math.max(-3,...vals.flat()):Math.max(1,...vals.flat());
+ for(let i=0;i<=4;i++){let y=H-24-(H-40)*i/4;c.strokeStyle="#2a3a50";c.beginPath();c.moveTo(50,y);c.lineTo(W-12,y);c.stroke();c.fillStyle="#a1b2c7";c.font="11px system-ui";c.fillText(log?"10^"+(lo+(hi-lo)*i/4).toFixed(0):(hi*i/4).toFixed(2),3,y+4)}
+ keys.forEach((k,j)=>{c.strokeStyle=colors[j];c.lineWidth=2;c.beginPath();history.forEach((s,i)=>{const x=50+(W-62)*(s.t-t0)/(t1-t0),y=H-24-(H-40)*(vals[i][j]-lo)/(hi-lo);i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke()});
+ c.fillStyle="#a1b2c7";c.fillText(t0.toFixed(1),50,H-7);c.fillText(t1.toFixed(1),W-50,H-7);
+}
+function render(){
+ draw();const metrics=[["Norm",m.norm.toFixed(5),"Δ "+(m.norm-baseline.norm).toExponential(2)],["Hamiltonian",m.energy.toFixed(5),"Δ "+(m.energy-baseline.energy).toExponential(2)],["Peak density",m.peak.toFixed(4),"center norm "+m.center.toFixed(3)],["Local maxima",String(m.localPeaks),"threshold 30% of peak / ≥ 0.15"]];
+ $("metrics").replaceChildren();for(const [k,v,s] of metrics){const d=document.createElement("div"),b=document.createElement("b"),small=document.createElement("small");d.textContent=k;b.textContent=v;small.textContent=s;d.append(b,small);$("metrics").append(d)}
+ $("detail").textContent="Kinetic "+m.kinetic.toFixed(4)+" · potential "+m.potential.toFixed(4)+" · Δ momentum ("+(m.px-baseline.px).toExponential(2)+", "+(m.py-baseline.py).toExponential(2)+") · high-frequency occupation "+(100*m.highFraction).toFixed(3)+"% · edge fraction "+(100*m.edgeFraction).toFixed(2)+"%";
+ $("status").textContent=!Number.isFinite(m.energy)?"Non-finite state: reset.":m.highFraction>.005?"High-frequency occupation exceeds 0.5%; refine grid.":preset!=="uniform"&&m.edgeFraction>.05?"Waves occupy periodic edges; wraparound may influence behavior.":"Continuous field evolution; no collision logic.";
+ plot("history",["peak","center"],["#e4ad70","#65cfff"]);plot("errors",["energy","norm"],["#e4ad70","#65cfff"],true);
+}
+function advance(k){for(let i=0;i<k;i++)model.step();record();if(!Number.isFinite(m.energy)){running=false;$("run").textContent="Run"}render()}
+for(const b of document.querySelectorAll("[data-preset]"))b.onclick=()=>{preset=b.dataset.preset;reset()};
+for(const [id,out,digits,change] of [["g","gO",1,true],["sat","sO",1,true],["phase","phaseO",2,true],["rate","rateO",0,false],["imprint","imprintO",2,false],["radius","radiusO",2,false]]){const update=()=>$(out).textContent=(+$(id).value).toFixed(digits);update();$(id).oninput=update;if(change)$(id).onchange=reset}
+$("n").onchange=reset;$("display").onchange=draw;$("reset").onclick=reset;
+$("run").onclick=()=>{running=!running;$("run").textContent=running?"Pause":"Run"};$("step").onclick=()=>{running=false;$("run").textContent="Run";advance(1)};
+$("view").onpointerdown=e=>{const r=$("view").getBoundingClientRect(),L=model.o.L;baseline=model.imprint((e.clientX-r.left)/r.width*2*L-L,(e.clientY-r.top)/r.height*2*L-L,+$("imprint").value,+$("radius").value);history=[];record();render()};
+$("export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({experiment:"015",settings:model.o,time:model.t,baseline,measurement:m,history,events:model.events,re:Array.from(model.re),im:Array.from(model.im)},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="urrt-field-ensemble.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+function tick(now){requestAnimationFrame(tick);if(!running||now-last<50)return;last=now;advance(+$("rate").value)}reset();requestAnimationFrame(tick);
+</script></body></html>
