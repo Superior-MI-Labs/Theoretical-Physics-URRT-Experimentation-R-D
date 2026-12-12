@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:black-hole
       - run: node tests/site.cjs
       - run: node tests/quantum.cjs
       - run: node tests/organization.cjs
