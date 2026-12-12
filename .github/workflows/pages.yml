@@ -26,6 +26,7 @@ jobs:
       - run: node tests/expression.cjs
       - run: node tests/structure.cjs
       - run: node tests/ball-bounce.cjs
+      - run: node tests/field-ensemble.cjs
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p _site
@@ -44,3 +45,23 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+  screenshots:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-audit --no-fund playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/capture-pages.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: laboratory-screenshots
+          path: screenshots/
+          if-no-files-found: warn
+          retention-days: 14
